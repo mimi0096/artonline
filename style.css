@@ -169,3 +169,10 @@ button.uc{cursor:pointer}
 .gcard{flex-direction:row;align-items:center;gap:14px}
 .gtxt{display:flex;flex-direction:column;gap:4px;min-width:0}
 .gic{width:56px;height:56px;flex:none;image-rendering:pixelated;background:#f3f0ff;border-radius:12px;border:1px solid var(--bd)}
+
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#e4d9ff;color:#5b3fb5;font-size:11px;font-weight:700;letter-spacing:.3px;vertical-align:middle;white-space:nowrap}
+.nline{display:flex;align-items:center;flex-wrap:nowrap;min-width:0}
+.nline b,.pf .nline b{display:inline!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc.mod{flex-wrap:wrap}
+.acc.mod .who{min-width:170px}
+.macts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}

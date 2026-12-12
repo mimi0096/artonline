@@ -98,7 +98,10 @@ var I18N=/*I18N_START*/{
     navSearch:'Pretraga', navNotifs:'Obavještenja', notifTitle:'Obavještenja', notifEmpty:'Još nema obavještenja.',
     notifFollow:function(n){return n+' te sada prati.';}, notifLike:function(n){return 'Tvoj crtež se sviđa korisniku '+n+'.';},
     notifComment:function(n){return 'Komentar od '+n+'.';}, notifInvite:function(n){return n+' te poziva na igru.';},
-    followBack:'Prati nazad', openWord:'Otvori', listFollowers:'Pratioci', listFollowing:'Prati', listEmpty:'Nema nikoga na listi.'
+    followBack:'Prati nazad', openWord:'Otvori', listFollowers:'Pratioci', listFollowing:'Prati', listEmpty:'Nema nikoga na listi.',
+    modBtn:'Moderacija', modTitle:'Moderacija', modReason:'Razlog bana (opciono)', modBanned:'Banovani nalozi', modStaff:'Vlasnik i administratori',
+    modBan:'Banuj', modUnban:'Skini ban', modPurge:'Obriši sav sadržaj', modMakeAdmin:'Postavi za admina', modRemoveAdmin:'Ukloni admina',
+    modConfirm:'Potvrdi?', modDone:'Urađeno.', modNone:'Nema nikoga.', stBanned:'banovan', bannedMsg:'Ovaj nalog je banovan.'
   },
   en:{
     capPh:'Add a caption to your drawing', canvasAria:'Pixel art canvas',
@@ -192,7 +195,10 @@ var I18N=/*I18N_START*/{
     navSearch:'Search', navNotifs:'Notifications', notifTitle:'Notifications', notifEmpty:'No notifications yet.',
     notifFollow:function(n){return n+' now follows you.';}, notifLike:function(n){return n+' liked your drawing.';},
     notifComment:function(n){return n+' commented on your drawing.';}, notifInvite:function(n){return n+' invited you to a game.';},
-    followBack:'Follow back', openWord:'Open', listFollowers:'Followers', listFollowing:'Following', listEmpty:'Nobody on this list yet.'
+    followBack:'Follow back', openWord:'Open', listFollowers:'Followers', listFollowing:'Following', listEmpty:'Nobody on this list yet.',
+    modBtn:'Moderation', modTitle:'Moderation', modReason:'Ban reason (optional)', modBanned:'Banned accounts', modStaff:'Owner and admins',
+    modBan:'Ban', modUnban:'Unban', modPurge:'Delete all content', modMakeAdmin:'Make admin', modRemoveAdmin:'Remove admin',
+    modConfirm:'Confirm?', modDone:'Done.', modNone:'Nobody here.', stBanned:'banned', bannedMsg:'This account is banned.'
   }
 }/*I18N_END*/;
 function loadLang(){
@@ -234,8 +240,15 @@ var me=null,pc={},viewId=null,feedExtra=null,feedLimit=10,feedTok=0,profTok=0,pe
 function okUser(x){return typeof x==='string'&&x.length>=2&&x.length<=20&&x.indexOf('..')<0&&/^[A-Za-z0-9]([A-Za-z0-9._]*[A-Za-z0-9])?$/.test(x);}
 function emailOf(u){return u.toLowerCase()+'@'+MAIL;}
 function errT(e){return t('netErr')+(e&&e.message?e.message:'');}
-function rowProf(r){return {id:r.id,username:r.username,display:r.display_name,avatar:r.avatar_url||'',following:[]};}
-function prof(id){return pc[id]||{id:'',username:'?',display:'?',avatar:'',following:[]};}
+function rowProf(r){return {id:r.id,username:r.username,display:r.display_name,avatar:r.avatar_url||'',following:[],role:r.role||'user',banned:!!r.banned};}
+function isStaff(){return !!me&&(me.role==='owner'||me.role==='admin');}
+function tagEl(pr){return pr&&pr.role==='owner'?el('span','tag','OWNER 👑'):null;}
+function nameLine(pr){
+  var d=el('div','nline');d.appendChild(el('b',null,pr.display));
+  var g=tagEl(pr);if(g)d.appendChild(g);
+  return d;
+}
+function prof(id){return pc[id]||{id:'',username:'?',display:'?',avatar:'',following:[],role:'user',banned:false};}
 function avatarEl(cls,src,name){
   var a=el('div','av'+(cls?' '+cls:''));
   if(src){var im=document.createElement('img');im.src=src;im.alt='';a.appendChild(im);}
@@ -339,6 +352,11 @@ function showAuth(add){
   $('#auth').hidden=false;renderAuth();
 }
 function enter(){
+  if(me&&me.banned){
+    var bid=me.id;
+    sb.auth.signOut({scope:'local'}).then(function(){forgetAcc(bid);showAuth();toast(t('bannedMsg'));});
+    return;
+  }
   document.body.classList.remove('guest');$('#auth').hidden=true;
   viewId=null;feedExtra=null;feedLimit=10;show('feed');
   sb.auth.getSession().then(function(r){rememberAcc(r.data&&r.data.session);});
@@ -388,7 +406,7 @@ function renderAuth(){
       });
     q.then(function(r){
       go.disabled=false;
-      if(r.error){msg.textContent=/already|registered|database error/i.test(r.error.message)?t('userTaken'):(mode==='in'?t('badLogin'):errT(r.error));return;}
+      if(r.error){msg.textContent=/banned/i.test(r.error.message)?t('bannedMsg'):/already|registered|database error/i.test(r.error.message)?t('userTaken'):(mode==='in'?t('badLogin'):errT(r.error));return;}
       if(!r.data.session){msg.textContent=t('confirmOn');return;}
       return loadMe().then(function(pr){if(pr)enter();else msg.textContent=t('loadErr');});
     }).catch(function(e){go.disabled=false;msg.textContent=errT(e);});
@@ -519,8 +537,9 @@ function buildComments(p,onCount){
       var au=prof(c.a);r.appendChild(avatarFor('sm',au));
       var body=el('div','cm-body');
       var line=el('div');
-      line.appendChild(el('b',null,au.display+' '));
-      line.appendChild(document.createTextNode(c.text||''));
+      line.appendChild(el('b',null,au.display));
+      var tg=tagEl(au);if(tg)line.appendChild(tg);
+      line.appendChild(document.createTextNode(' '+(c.text||'')));
       body.appendChild(line);
       if(typeof c.img==='string'&&c.img.indexOf('https://')===0){
         var im=document.createElement('img');
@@ -538,7 +557,7 @@ function buildComments(p,onCount){
           renderList();onCount();
         });
       });
-      if(c.a===me.id||p.a===me.id)meta.appendChild(d);
+      if(c.a===me.id||p.a===me.id||isStaff())meta.appendChild(d);
       body.appendChild(meta);
       r.appendChild(body);list.appendChild(r);
     });
@@ -614,10 +633,10 @@ function buildPost(p){
   var head=el('div','ph');
   var who=el('button','who');who.type='button';
   who.appendChild(avatarFor('',au));
-  var nm=el('div','nm');nm.appendChild(el('b',null,au.display));nm.appendChild(el('span','mut','@'+au.username+' · '+ago(p.t)));
+  var nm=el('div','nm');nm.appendChild(nameLine(au));nm.appendChild(el('span','mut','@'+au.username+' · '+ago(p.t)));
   who.appendChild(nm);who.addEventListener('click',function(){openProfile(p.a);});
   head.appendChild(who);
-  if(p.a===me.id){
+  if(p.a===me.id||isStaff()){
     var del=el('button','ghost',t('del'));del.type='button';
     del.addEventListener('click',function(){
       del.disabled=true;
@@ -806,7 +825,7 @@ function buildFind(){
         var pr=rowProf(x);pc[pr.id]=pr;
         var r2=el('div','acc');
         var who=el('button','who');who.type='button';who.appendChild(avatarFor('sm',pr));
-        var nm=el('div','nm');nm.appendChild(el('b',null,pr.display));nm.appendChild(el('span','mut','@'+pr.username));
+        var nm=el('div','nm');nm.appendChild(nameLine(pr));nm.appendChild(el('span','mut','@'+pr.username));
         who.appendChild(nm);who.addEventListener('click',function(){openProfile(pr.id);});
         var fb=el('button','tb');fb.type='button';
         function lbl(){fb.textContent=t(me.following.indexOf(pr.id)>=0?'unfollow':'follow');}
@@ -848,7 +867,7 @@ function drawProfile(box,pr,ps,fN,gN){
   var likes=ps.reduce(function(a,p){return a+p.likedBy.length;},0);
   var pf=el('div','pf');pf.appendChild(avatarFor('',pr));
   var info=el('div');
-  info.appendChild(el('b',null,pr.display));
+  info.appendChild(nameLine(pr));
   info.appendChild(el('div','mut','@'+pr.username));
   var st=el('div','stats');
   [[ps.length,t('drawingsWord')],[likes,t('likesWord')],[fN,t('followersWord'),'followers'],[gN,t('followingWord'),'following']].forEach(function(x){
@@ -863,6 +882,10 @@ function drawProfile(box,pr,ps,fN,gN){
   if(mine){
     var eb=el('button','tb',t('editProfile'));eb.type='button';btns.appendChild(eb);
     var lo=el('button','tb',t('logout'));lo.type='button';btns.appendChild(lo);
+    if(isStaff()){
+      var mb=el('button','tb',t('modBtn'));mb.type='button';btns.appendChild(mb);
+      mb.addEventListener('click',renderAdmin);
+    }
     lo.addEventListener('click',function(){
       var id=me.id;
       sb.auth.signOut({scope:'local'}).then(function(){forgetAcc(id);showAuth();});
@@ -893,7 +916,7 @@ function drawProfile(box,pr,ps,fN,gN){
 function userRow(pr){
   var r=el('div','acc');
   var who=el('button','who');who.type='button';who.appendChild(avatarFor('sm',pr));
-  var nm=el('div','nm');nm.appendChild(el('b',null,pr.display));nm.appendChild(el('span','mut','@'+pr.username));
+  var nm=el('div','nm');nm.appendChild(nameLine(pr));nm.appendChild(el('span','mut','@'+pr.username));
   who.appendChild(nm);who.addEventListener('click',function(){openProfile(pr.id);});
   r.appendChild(who);
   if(pr.id!==me.id)r.appendChild(followBtn(pr.id,'follow'));
@@ -1006,6 +1029,101 @@ function renderNotifs(){
     if(!items.length){out.className='mut';out.textContent=t('notifEmpty');return;}
     items.forEach(function(it){out.appendChild(notifRow(it,it.t>seen));});
   }).catch(function(e){out.textContent=errT(e);});
+}
+
+/* ---------- moderacija (owner / admin) ---------- */
+function confirmBtn(label,fn){
+  var b=el('button','tb',label);b.type='button';
+  var armed=false,tm=null;
+  b.addEventListener('click',function(){
+    if(!armed){armed=true;b.textContent=t('modConfirm');tm=setTimeout(function(){armed=false;b.textContent=label;},4000);return;}
+    clearTimeout(tm);armed=false;b.textContent=label;fn();
+  });
+  return b;
+}
+function renderAdmin(){
+  if(!isStaff()){renderProfile();return;}
+  var box=$('#v-profile');box.innerHTML='';
+  var panel=el('div','panel');
+  var h=el('div','ghead');
+  var bk=el('button','ghost','← '+t('gBack'));bk.type='button';bk.addEventListener('click',renderProfile);
+  h.appendChild(bk);h.appendChild(el('b',null,t('modTitle')+' · '+(me.role==='owner'?'OWNER':'ADMIN')));
+  panel.appendChild(h);
+  var why=document.createElement('input');
+  why.type='text';why.maxLength=200;why.placeholder=t('modReason');why.setAttribute('aria-label',t('modReason'));
+  panel.appendChild(why);
+  var row=el('div','crowin');
+  var sIn=document.createElement('input');
+  sIn.type='text';sIn.maxLength=30;sIn.placeholder=t('findPh');sIn.setAttribute('aria-label',t('findTitle'));
+  var sGo=el('button','tb',t('findBtn'));sGo.type='button';
+  row.appendChild(sIn);row.appendChild(sGo);panel.appendChild(row);
+  var res=el('div');panel.appendChild(res);
+  panel.appendChild(el('div','lab',t('modBanned')));
+  var lb=el('div');panel.appendChild(lb);
+  panel.appendChild(el('div','lab',t('modStaff')));
+  var ls=el('div');panel.appendChild(ls);
+  box.appendChild(panel);
+
+  function done(err){
+    if(err)toast(errT(err));else toast(t('modDone'));
+    search();loadLists();
+  }
+  function modRow(pr,reason){
+    var r=el('div','acc mod');
+    var who=el('button','who wrap');who.type='button';who.appendChild(avatarFor('sm',pr));
+    var nm=el('div','nm');nm.appendChild(nameLine(pr));
+    nm.appendChild(el('span','mut','@'+pr.username+(pr.role==='admin'?' · admin':'')+(pr.banned?' · '+t('stBanned')+(reason?': '+reason:''):'')));
+    who.appendChild(nm);who.addEventListener('click',function(){openProfile(pr.id);});
+    r.appendChild(who);
+    var acts=el('div','macts');
+    if(pr.id!==me.id&&pr.role!=='owner'){
+      var canBan=pr.role!=='admin'||me.role==='owner';
+      if(canBan){
+        acts.appendChild(confirmBtn(t(pr.banned?'modUnban':'modBan'),function(){
+          sb.rpc('admin_set_ban',{target:pr.id,do_ban:!pr.banned,why:why.value.trim()}).then(function(x){done(x.error);});
+        }));
+        acts.appendChild(confirmBtn(t('modPurge'),function(){
+          sb.from('posts').delete().eq('author_id',pr.id).then(function(r1){
+            if(r1.error){done(r1.error);return;}
+            sb.from('comments').delete().eq('author_id',pr.id).then(function(r2){done(r2.error);});
+          });
+        }));
+      }
+      if(me.role==='owner'){
+        acts.appendChild(confirmBtn(t(pr.role==='admin'?'modRemoveAdmin':'modMakeAdmin'),function(){
+          sb.rpc('owner_set_role',{target:pr.id,new_role:pr.role==='admin'?'user':'admin'}).then(function(x){done(x.error);});
+        }));
+      }
+    }
+    r.appendChild(acts);
+    return r;
+  }
+  function fill(out,rows,reasons){
+    out.innerHTML='';
+    if(!rows.length){out.appendChild(el('div','mut',t('modNone')));return;}
+    rows.forEach(function(x){var pr=rowProf(x);pc[pr.id]=pr.id===me.id?me:pr;out.appendChild(modRow(pr,reasons&&reasons[x.id]));});
+  }
+  function search(){
+    var q=sIn.value.replace(/[,()%*\\_]/g,'').trim();
+    if(!q){res.innerHTML='';return;}
+    sb.from('profiles').select('*').or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%').limit(15).then(function(r){
+      if(r.error){toast(errT(r.error));return;}
+      fill(res,r.data||[],null);
+    });
+  }
+  function loadLists(){
+    Promise.all([
+      sb.from('profiles').select('*').eq('banned',true).limit(50),
+      sb.from('bans').select('user_id,reason'),
+      sb.from('profiles').select('*').in('role',['owner','admin']).limit(50)
+    ]).then(function(a){
+      var rs={};(a[1].data||[]).forEach(function(b){rs[b.user_id]=b.reason;});
+      fill(lb,a[0].data||[],rs);fill(ls,a[2].data||[],null);
+    }).catch(function(e){toast(errT(e));});
+  }
+  sGo.addEventListener('click',search);
+  sIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();search();}});
+  loadLists();
 }
 
 /* ---------- editor ---------- */
@@ -2044,7 +2162,7 @@ function friendPicker(box,kind){
     fr.forEach(function(pr){
       var r=el('div','acc');
       var who=el('div','who');who.appendChild(avatarFor('sm',pr));
-      var nm=el('div','nm');nm.appendChild(el('b',null,pr.display));nm.appendChild(el('span','mut','@'+pr.username));
+      var nm=el('div','nm');nm.appendChild(nameLine(pr));nm.appendChild(el('span','mut','@'+pr.username));
       who.appendChild(nm);
       var go=el('button','tb',t('gInvite'));go.type='button';
       go.addEventListener('click',function(){
