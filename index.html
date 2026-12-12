@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>artonline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<script>
+try{var t=localStorage.getItem('artonline_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="logo">art<i>online</i></span>
+  <div class="hbtns">
+    <button type="button" id="lang" class="theme lang" aria-label="Promijeni jezik">EN</button>
+    <button type="button" id="theme" class="theme" aria-label="Promijeni temu"></button>
+  </div>
+</div></header>
+
+<main class="app">
+  <section id="v-feed"></section>
+
+  <section id="v-create" hidden>
+    <div class="panel">
+      <input type="text" id="cap" maxlength="120" placeholder="Dodaj opis svom crtežu" data-i18n-ph="capPh">
+      <canvas id="cv" aria-label="Platno za pixel art" data-i18n-aria="canvasAria"></canvas>
+      <div class="row">
+        <button class="tb on" type="button" data-tool="pen" data-i18n="pen">Olovka</button>
+        <button class="tb" type="button" data-tool="eraser" data-i18n="eraser">Gumica</button>
+        <button class="tb" type="button" data-tool="fill" data-i18n="fill">Kantica</button>
+        <button class="tb" type="button" id="undo" data-i18n="undo">Poništi</button>
+        <button class="tb" type="button" id="clear" data-i18n="clear">Očisti</button>
+      </div>
+      <div class="lab" data-i18n="sizeLab">Veličina piksela (manje polje = veći pikseli)</div>
+      <div class="seg" id="segN"></div>
+      <div class="hint" id="hintN" data-i18n="sizeHint" hidden>Veličinu možeš mijenjati samo na praznom platnu. Pritisni “Očisti” da počneš iznova.</div>
+      <div class="lab" data-i18n="brushLab">Debljina četkice</div>
+      <div class="seg" id="segB"></div>
+      <div class="lab" data-i18n="colorLab">Boja</div>
+      <div id="pal"></div>
+      <div class="crow">
+        <label class="chk"><input type="checkbox" id="gridchk" checked> <span data-i18n="grid">Prikaži mrežu</span></label>
+        <span class="mut" id="info"></span>
+      </div>
+      <button class="primary" type="button" id="pub" data-i18n="pub">Objavi sa speedpaintom</button>
+    </div>
+  </section>
+
+  <section id="v-games" hidden></section>
+
+  <section id="v-profile" hidden></section>
+</main>
+
+<nav><div class="in">
+  <button type="button" data-v="feed" class="on" aria-label="Početna" data-i18n-aria="navHome"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></button>
+  <button type="button" data-v="create" aria-label="Novi crtež" data-i18n-aria="navNew"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <button type="button" data-v="games" aria-label="Igrice" data-i18n-aria="navGames"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/></svg></button>
+  <button type="button" data-v="profile" aria-label="Profil" data-i18n-aria="navProfile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+</div></nav>
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
