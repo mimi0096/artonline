@@ -29,7 +29,7 @@ Funkcije:
 | Frameworci | Nema, čist JavaScript (`var`, bez modula, jedan IIFE) |
 | Crtanje | HTML `<canvas>` 2D |
 | Pohrana | `localStorage` (tri ključa, vidi odjeljak 4) |
-| Fontovi | Space Grotesk (tekst) i Silkscreen (samo logo), oba sa Google Fonts, sa sistemskim rezervnim fontom |
+| Fontovi | Nunito (tekst) i Silkscreen (samo logo), oba sa Google Fonts, sa sistemskim rezervnim fontom |
 | Backend | Nema |
 | Tema | Ručni prekidač, a bez izbora prati sistem (`prefers-color-scheme`) |
 
@@ -66,6 +66,7 @@ Tri ključa u `localStorage`:
 | `artonline_posts_v1` | niz objava (uključujući komentare) |
 | `artonline_profile_v1` | `{ name, avatar }` |
 | `artonline_theme` | `"light"` ili `"dark"` (ako nije postavljen, prati se sistem) |
+| `artonline_season` | `spring`, `summer`, `autumn` ili `winter` (ako nije postavljen, nema sezone). Atribut `data-season` na `<html>`, samo boje. |
 
 **Objava:**
 

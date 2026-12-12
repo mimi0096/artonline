@@ -4,6 +4,20 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v0.5.0 – Sezonske teme
+
+### Novo
+- Dugme u headeru (pored jezika i teme) mijenja sezonu: bez sezone, proljeće 🌸, ljeto ☀️, jesen 🍂, zima ❄️.
+- Sezona mijenja samo boje sučelja (pozadina, kartice, akcenti) i radi uz svijetli i tamni mod.
+- Izbor se pamti (`artonline_season`) i primjenjuje prije iscrtavanja. Platno i crteži ostaju bijeli.
+
+- Font promijenjen u **Nunito** (zaobljen, prijatan, potpuna podrška za š, đ, č, ć, ž).
+
+### Izmijenjeni fajlovi
+`index.html`, `style.css`, `app.js`
+
+---
+
 ## v0.4.0 – Komentari
 
 ### Novo
