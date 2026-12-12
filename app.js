@@ -2026,10 +2026,11 @@ function loadFriends(){
 function gameMode(box,kind){
   var p=gamePanel(box,t(GKIND[kind].key));
   p.appendChild(botSay(t('gModePick')));
-  var a=el('button','gcard');a.type='button';a.appendChild(el('b',null,t('gVsBot')));
+  var a=el('button','gcard');a.type='button';a.appendChild(iconEl('bot'));a.appendChild(el('b',null,t('gVsBot')));
   a.addEventListener('click',function(){(kind==='chess'?gameChess:gameUno)(box);});
   var b=el('button','gcard');b.type='button';
-  b.appendChild(el('b',null,t('gVsFriend')));b.appendChild(el('span','mut',t('gVsFriendDesc')));
+  b.appendChild(iconEl('friends'));
+  var bt=el('div','gtxt');bt.appendChild(el('b',null,t('gVsFriend')));bt.appendChild(el('span','mut',t('gVsFriendDesc')));b.appendChild(bt);
   b.addEventListener('click',function(){friendPicker(box,kind);});
   p.appendChild(a);p.appendChild(b);
 }
@@ -2142,6 +2143,54 @@ function gamesList(panel){
     }).catch(function(){});
 }
 
+/* ---------- nacrtane (pixel) ikonice za igre ---------- */
+var ICO_PAL={K:'#2b2b3a',R:'#e63946',P:'#ffc2cc',G:'#b8aee0',S:'#9fb3d9',W:'#ffffff'};
+var ICO_ROWS={
+heart:['................','...KKKK..GGGG...','..KRRRRKG....G..','.KRPPRRR......G.','.KRPRRRR......G.','.KRRRRRR......G.','.KRRRRRR......G.','..KRRRRR.....G..','...KRRRR....G...','....KRRR...G....','.....KRR..G.....','......KRG.......','.......KG.......','................','................','................'],
+bot:['................','.......KK.......','.......RR.......','.......KK.......','..KKKKKKKKKKKK..','.KSSSSSSSSSSSSK.','.KSSWWSSSSWWSSK.','.KSSWKSSSSWKSSK.','.KSSWWSSSSWWSSK.','.KSSSSSSSSSSSSK.','.KSSKKKKKKKKSSK.','.KSSSSSSSSSSSSK.','..KKKKKKKKKKKK..','....KK....KK....','....KK....KK....','................']
+};
+function iconPix(kind){
+  var o=new Array(256).fill(null),x,y;
+  function set(a,b,c){if(a>=0&&a<16&&b>=0&&b<16)o[b*16+a]=c;}
+  if(ICO_ROWS[kind]){
+    for(y=0;y<16;y++)for(x=0;x<16;x++){var ch=ICO_ROWS[kind][y].charAt(x);if(ICO_PAL[ch])set(x,y,ICO_PAL[ch]);}
+  }else if(kind==='clock'){
+    for(y=0;y<16;y++)for(x=0;x<16;x++){
+      var d=Math.sqrt((x-7.5)*(x-7.5)+(y-9.5)*(y-9.5));
+      if(d<=6.3&&d>=4.9)set(x,y,'#2b2b3a');else if(d<4.9)set(x,y,'#ffffff');
+    }
+    for(x=6;x<=9;x++)set(x,1,'#2b2b3a');
+    set(7,2,'#2b2b3a');set(8,2,'#2b2b3a');set(7,3,'#2b2b3a');set(8,3,'#2b2b3a');
+    for(y=5;y<=9;y++)set(7,y,'#2b2b3a');
+    for(x=8;x<=11;x++)set(x,9,'#e63946');
+  }else if(kind==='knight'){
+    cCells('n').forEach(function(c){set(2+c%12,1+Math.floor(c/12),BOTC);});
+    for(x=3;x<=12;x++){set(x,13,BOTC);set(x,14,BOTC);}
+  }else if(kind==='uno'){
+    for(y=1;y<=12;y++)for(x=7;x<=14;x++)set(x,y,(x===7||x===14||y===1||y===12)?'#2b2b3a':'#118ab2');
+    for(y=4;y<=15;y++)for(x=2;x<=9;x++){
+      var e=(x===2||x===9||y===4||y===15),dx=(x-5.5)/2.3,dy=(y-9.5)/4.2;
+      set(x,y,e?'#2b2b3a':(dx*dx+dy*dy<=1?'#ffffff':'#e63946'));
+    }
+    set(5,9,'#fcbf49');set(6,9,'#fcbf49');set(5,10,'#fcbf49');set(6,10,'#fcbf49');
+  }else if(kind==='friends'){
+    [[5.5,'#ff3d81'],[10.5,'#6c3bff']].forEach(function(p){
+      for(y=0;y<16;y++)for(x=0;x<16;x++){
+        var hd=Math.sqrt((x-p[0])*(x-p[0])+(y-5.5)*(y-5.5)),bx=(x-p[0])/4.2,by=(y-14.5)/5.2;
+        if(hd<=3.1||(y>=9&&bx*bx+by*by<=1))set(x,y,p[1]);
+      }
+    });
+  }
+  return o;
+}
+function iconEl(kind){
+  var c=document.createElement('canvas');c.width=c.height=16;c.className='gic';
+  var x=c.getContext('2d'),p=iconPix(kind);
+  for(var i=0;i<256;i++){if(p[i]){x.fillStyle=p[i];x.fillRect(i%16,i>>4,1,1);}}
+  return c;
+}
+var GICON={fin:'heart',drw:'clock',ch:'knight',uno:'uno'};
+
 function renderGames(){
   stopGames();
   var box=$('#v-games');box.innerHTML='';
@@ -2153,10 +2202,13 @@ function renderGames(){
    ['ch','gChessTitle','gChessDesc',function(b){gameMode(b,'chess');},'gWins'],
    ['uno','gUnoTitle','gUnoDesc',function(b){gameMode(b,'uno');},'gWins']].forEach(function(g){
     var b=el('button','gcard');b.type='button';
-    b.appendChild(el('b',null,t(g[1])));
-    b.appendChild(el('span','mut',t(g[2])));
+    b.appendChild(iconEl(GICON[g[0]]));
+    var tx=el('div','gtxt');
+    tx.appendChild(el('b',null,t(g[1])));
+    tx.appendChild(el('span','mut',t(g[2])));
     var st=gstats[g[0]];
-    if(st.played)b.appendChild(el('span','mut',t('gPlayed',st.played)+(st.best?' · '+t(g[4],st.best):'')));
+    if(st.played)tx.appendChild(el('span','mut',t('gPlayed',st.played)+(st.best?' · '+t(g[4],st.best):'')));
+    b.appendChild(tx);
     b.addEventListener('click',function(){g[3](box);});
     panel.appendChild(b);
   });
