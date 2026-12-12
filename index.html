@@ -6,7 +6,7 @@
 <title>artonline</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap">
 <script>
-try{var t=localStorage.getItem('artonline_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}
+try{var t=localStorage.getItem('artonline_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);var z=localStorage.getItem('artonline_season');if(/^(spring|summer|autumn|winter)$/.test(z))document.documentElement.setAttribute('data-season',z);}catch(e){}
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,6 +15,7 @@ try{var t=localStorage.getItem('artonline_theme');if(t==='light'||t==='dark')doc
   <span class="logo">art<i>online</i></span>
   <div class="hbtns">
     <button type="button" id="lang" class="theme lang" aria-label="Promijeni jezik">EN</button>
+    <button type="button" id="season" class="theme" aria-label="Sezonska tema"></button>
     <button type="button" id="theme" class="theme" aria-label="Promijeni temu"></button>
   </div>
 </div></header>
