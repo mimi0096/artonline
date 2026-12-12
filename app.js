@@ -94,7 +94,11 @@ var I18N=/*I18N_START*/{
     gDoneWin:'Pobijedio si!', gDoneLose:'Izgubio si.', gDoneDraw:'Neriješeno.',
     gLoseF:'Šah-mat, izgubio si.', gUWinF:'Ostao si bez karata, pobijedio si! 🎉',
     gULoseF:'Prijatelj je ostao bez karata. Izgubio si.', gUDrewPassF:'Izvukao si kartu, nema poteza. Red je na prijatelju.',
-    gUFxF:function(k){return {skipBot:'Prijatelj preskače potez, igraš opet.',skipMe:'Preskačeš potez, prijatelj igra opet.',d2Bot:'Prijatelj vuče 2 karte, igraš opet.',d2Me:'Vučeš 2 karte, prijatelj igra opet.',w4Bot:'Prijatelj vuče 4 karte, igraš opet.',w4Me:'Vučeš 4 karte, prijatelj igra opet.'}[k];}
+    gUFxF:function(k){return {skipBot:'Prijatelj preskače potez, igraš opet.',skipMe:'Preskačeš potez, prijatelj igra opet.',d2Bot:'Prijatelj vuče 2 karte, igraš opet.',d2Me:'Vučeš 2 karte, prijatelj igra opet.',w4Bot:'Prijatelj vuče 4 karte, igraš opet.',w4Me:'Vučeš 4 karte, prijatelj igra opet.'}[k];},
+    navSearch:'Pretraga', navNotifs:'Obavještenja', notifTitle:'Obavještenja', notifEmpty:'Još nema obavještenja.',
+    notifFollow:function(n){return n+' te sada prati.';}, notifLike:function(n){return 'Tvoj crtež se sviđa korisniku '+n+'.';},
+    notifComment:function(n){return 'Komentar od '+n+'.';}, notifInvite:function(n){return n+' te poziva na igru.';},
+    followBack:'Prati nazad', openWord:'Otvori', listFollowers:'Pratioci', listFollowing:'Prati', listEmpty:'Nema nikoga na listi.'
   },
   en:{
     capPh:'Add a caption to your drawing', canvasAria:'Pixel art canvas',
@@ -184,7 +188,11 @@ var I18N=/*I18N_START*/{
     gDoneWin:'You won!', gDoneLose:'You lost.', gDoneDraw:'A draw.',
     gLoseF:'Checkmate, you lost.', gUWinF:'You are out of cards, you win! 🎉',
     gULoseF:'Your friend is out of cards. You lost.', gUDrewPassF:'You drew a card, no move. Your friend goes next.',
-    gUFxF:function(k){return {skipBot:'Your friend skips a turn, you play again.',skipMe:'You skip a turn, your friend plays again.',d2Bot:'Your friend draws 2 cards, you play again.',d2Me:'You draw 2 cards, your friend plays again.',w4Bot:'Your friend draws 4 cards, you play again.',w4Me:'You draw 4 cards, your friend plays again.'}[k];}
+    gUFxF:function(k){return {skipBot:'Your friend skips a turn, you play again.',skipMe:'You skip a turn, your friend plays again.',d2Bot:'Your friend draws 2 cards, you play again.',d2Me:'You draw 2 cards, your friend plays again.',w4Bot:'Your friend draws 4 cards, you play again.',w4Me:'You draw 4 cards, your friend plays again.'}[k];},
+    navSearch:'Search', navNotifs:'Notifications', notifTitle:'Notifications', notifEmpty:'No notifications yet.',
+    notifFollow:function(n){return n+' now follows you.';}, notifLike:function(n){return n+' liked your drawing.';},
+    notifComment:function(n){return n+' commented on your drawing.';}, notifInvite:function(n){return n+' invited you to a game.';},
+    followBack:'Follow back', openWord:'Open', listFollowers:'Followers', listFollowing:'Following', listEmpty:'Nobody on this list yet.'
   }
 }/*I18N_END*/;
 function loadLang(){
@@ -326,13 +334,15 @@ function showAuth(add){
   if(!add)me=null;
   renderAuth.add=!!add;
   document.body.classList.add('guest');
-  ['feed','create','games','profile'].forEach(function(k){$('#v-'+k).hidden=true;});
+  ['feed','search','create','games','notifs','profile'].forEach(function(k){$('#v-'+k).hidden=true;});
+  stopNotifs();
   $('#auth').hidden=false;renderAuth();
 }
 function enter(){
   document.body.classList.remove('guest');$('#auth').hidden=true;
   viewId=null;feedExtra=null;feedLimit=10;show('feed');
   sb.auth.getSession().then(function(r){rememberAcc(r.data&&r.data.session);});
+  startNotifs();
 }
 function accRow(a,btnLabel,fn){
   var r=el('div','acc');
@@ -425,10 +435,12 @@ var playing=[];
 function stopAll(){playing.forEach(function(c){clearTimeout(c._t);});playing=[];}
 function show(v){
   stopAll();stopGames();
-  ['feed','create','games','profile'].forEach(function(k){$('#v-'+k).hidden=(k!==v);});
+  ['feed','search','create','games','notifs','profile'].forEach(function(k){$('#v-'+k).hidden=(k!==v);});
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
   if(v==='feed')renderFeed();
+  if(v==='search')renderSearch();
   if(v==='games')renderGames();
+  if(v==='notifs')renderNotifs();
   if(v==='profile')renderProfile();
   window.scrollTo(0,0);
 }
@@ -839,8 +851,11 @@ function drawProfile(box,pr,ps,fN,gN){
   info.appendChild(el('b',null,pr.display));
   info.appendChild(el('div','mut','@'+pr.username));
   var st=el('div','stats');
-  [[ps.length,t('drawingsWord')],[likes,t('likesWord')],[fN,t('followersWord')],[gN,t('followingWord')]].forEach(function(x){
-    var s=el('span');s.appendChild(el('strong',null,String(x[0])));s.appendChild(document.createTextNode(' '+x[1]));st.appendChild(s);
+  [[ps.length,t('drawingsWord')],[likes,t('likesWord')],[fN,t('followersWord'),'followers'],[gN,t('followingWord'),'following']].forEach(function(x){
+    var s=el(x[2]?'button':'span',x[2]?'lnk':null);if(x[2])s.type='button';
+    s.appendChild(el('strong',null,String(x[0])));s.appendChild(document.createTextNode(' '+x[1]));
+    if(x[2])s.addEventListener('click',function(){showUserList(pr,x[2]);});
+    st.appendChild(s);
   });
   info.appendChild(st);
   var btns=el('div','row');btns.style.marginTop='8px';
@@ -855,7 +870,6 @@ function drawProfile(box,pr,ps,fN,gN){
     var pe=buildProfileEditor(pr);pe.hidden=true;box.appendChild(pe);
     eb.addEventListener('click',function(){pe.hidden=!pe.hidden;});
     box.appendChild(buildAccounts());
-    box.appendChild(buildFind());
   }else{
     var fb=el('button','tb on',t(me.following.indexOf(pr.id)>=0?'unfollow':'follow'));fb.type='button';
     fb.addEventListener('click',function(){fb.disabled=true;toggleFollow(pr.id).then(renderProfile);});
@@ -873,6 +887,125 @@ function drawProfile(box,pr,ps,fN,gN){
     g.appendChild(b);
   });
   box.appendChild(g);
+}
+
+/* ---------- liste pratilaca, pretraga, obavještenja ---------- */
+function userRow(pr){
+  var r=el('div','acc');
+  var who=el('button','who');who.type='button';who.appendChild(avatarFor('sm',pr));
+  var nm=el('div','nm');nm.appendChild(el('b',null,pr.display));nm.appendChild(el('span','mut','@'+pr.username));
+  who.appendChild(nm);who.addEventListener('click',function(){openProfile(pr.id);});
+  r.appendChild(who);
+  if(pr.id!==me.id)r.appendChild(followBtn(pr.id,'follow'));
+  return r;
+}
+function followBtn(id,offKey){
+  var fb=el('button','tb');fb.type='button';
+  function lbl(){fb.textContent=t(me.following.indexOf(id)>=0?'unfollow':offKey);}
+  lbl();
+  fb.addEventListener('click',function(){fb.disabled=true;toggleFollow(id).then(function(){fb.disabled=false;lbl();});});
+  return fb;
+}
+function showUserList(pr,kind){
+  var box=$('#v-profile');box.innerHTML='';
+  var panel=el('div','panel');
+  var h=el('div','ghead');
+  var bk=el('button','ghost','← '+t('gBack'));bk.type='button';bk.addEventListener('click',renderProfile);
+  h.appendChild(bk);h.appendChild(el('b',null,t(kind==='followers'?'listFollowers':'listFollowing')+' · @'+pr.username));
+  panel.appendChild(h);
+  var out=el('div','mut',t('loading'));panel.appendChild(out);box.appendChild(panel);
+  var col=kind==='followers'?'follower_id':'followee_id',flt=kind==='followers'?'followee_id':'follower_id';
+  sb.from('follows').select(col).eq(flt,pr.id).order('created_at',{ascending:false}).limit(200).then(function(r){
+    if(r.error)throw r.error;
+    var ids=(r.data||[]).map(function(x){return x[col];});
+    return fetchProfiles(ids).then(function(){
+      out.innerHTML='';out.className='';
+      if(!ids.length){out.className='mut';out.textContent=t('listEmpty');return;}
+      ids.forEach(function(id){out.appendChild(userRow(prof(id)));});
+    });
+  }).catch(function(e){out.textContent=errT(e);});
+}
+function renderSearch(){
+  var box=$('#v-search');box.innerHTML='';
+  box.appendChild(buildFind());
+}
+
+var ntTimer=null;
+function seenKey(){return 'artonline_seen_'+me.id;}
+function setSeen(ts){try{localStorage.setItem(seenKey(),String(ts));}catch(e){}}
+function getSeen(){
+  var v=null;
+  try{v=localStorage.getItem(seenKey());}catch(e){}
+  if(v===null){var n=Date.now();setSeen(n);return n;}
+  return +v||0;
+}
+function loadNotifs(){
+  var m=me.id;
+  return Promise.all([
+    sb.from('follows').select('follower_id,created_at').eq('followee_id',m).order('created_at',{ascending:false}).limit(30),
+    sb.from('likes').select('user_id,post_id,created_at,posts!inner(author_id)').eq('posts.author_id',m).neq('user_id',m).order('created_at',{ascending:false}).limit(30),
+    sb.from('comments').select('id,author_id,post_id,body,img_url,created_at,posts!inner(author_id)').eq('posts.author_id',m).neq('author_id',m).order('created_at',{ascending:false}).limit(30),
+    sb.from('games').select('id,kind,p1,created_at').eq('p2',m).eq('status','invited').order('created_at',{ascending:false}).limit(20)
+  ]).then(function(a){
+    a.forEach(function(r){if(r.error)throw r.error;});
+    var items=[];
+    (a[0].data||[]).forEach(function(x){items.push({k:'follow',u:x.follower_id,t:Date.parse(x.created_at)});});
+    (a[1].data||[]).forEach(function(x){items.push({k:'like',u:x.user_id,post:x.post_id,t:Date.parse(x.created_at)});});
+    (a[2].data||[]).forEach(function(x){items.push({k:'comment',u:x.author_id,post:x.post_id,text:x.body||'',img:!!x.img_url,t:Date.parse(x.created_at)});});
+    (a[3].data||[]).forEach(function(x){items.push({k:'invite',u:x.p1,game:x.id,kind:x.kind,t:Date.parse(x.created_at)});});
+    items.sort(function(p,q){return q.t-p.t;});
+    items=items.slice(0,50);
+    return fetchProfiles(items.map(function(i){return i.u;})).then(function(){return items;});
+  });
+}
+function setBadge(n){
+  var b=document.querySelector('nav button[data-v=notifs] .nbadge');
+  if(!b)return;
+  b.textContent=n>9?'9+':String(n);b.hidden=!n;
+}
+function pollNotifs(){
+  if(!me)return;
+  loadNotifs().then(function(items){
+    if(!me||!$('#v-notifs').hidden)return;
+    var seen=getSeen();
+    setBadge(items.filter(function(i){return i.t>seen;}).length);
+  }).catch(function(){});
+}
+function startNotifs(){stopNotifs();pollNotifs();ntTimer=setInterval(pollNotifs,60000);}
+function stopNotifs(){if(ntTimer){clearInterval(ntTimer);ntTimer=null;}setBadge(0);}
+function notifRow(it,isNew){
+  var pr=prof(it.u),r=el('div','acc'+(isNew?' new':''));
+  var name=pr.display+' (@'+pr.username+')';
+  var who=el('button','who wrap');who.type='button';who.appendChild(avatarFor('sm',pr));
+  var nm=el('div','nm');
+  nm.appendChild(el('b',null,t(it.k==='follow'?'notifFollow':it.k==='like'?'notifLike':it.k==='comment'?'notifComment':'notifInvite',name)));
+  var sub=ago(it.t);
+  if(it.k==='comment')sub+=' · '+(it.text?'“'+it.text+'”':'')+(it.img?' 🖼':'');
+  if(it.k==='invite')sub+=' · '+t(GKIND[it.kind].key);
+  nm.appendChild(el('span','mut',sub));
+  who.appendChild(nm);r.appendChild(who);
+  function goPost(){feedExtra=me.id;feedLimit=60;pendingScroll=it.post;show('feed');}
+  function goGame(){show('games');openGame($('#v-games'),it.game);}
+  who.addEventListener('click',function(){
+    if(it.k==='follow')openProfile(it.u);else if(it.k==='invite')goGame();else goPost();
+  });
+  if(it.k==='follow')r.appendChild(followBtn(it.u,'followBack'));
+  else if(it.k==='invite'){
+    var ob=el('button','tb',t('openWord'));ob.type='button';ob.addEventListener('click',goGame);r.appendChild(ob);
+  }
+  return r;
+}
+function renderNotifs(){
+  var box=$('#v-notifs');box.innerHTML='';
+  var panel=el('div','panel');panel.appendChild(el('div','lab',t('notifTitle')));
+  var out=el('div','mut',t('loading'));panel.appendChild(out);box.appendChild(panel);
+  var seen=getSeen();
+  loadNotifs().then(function(items){
+    out.innerHTML='';out.className='';
+    setSeen(Date.now());setBadge(0);
+    if(!items.length){out.className='mut';out.textContent=t('notifEmpty');return;}
+    items.forEach(function(it){out.appendChild(notifRow(it,it.t>seen));});
+  }).catch(function(e){out.textContent=errT(e);});
 }
 
 /* ---------- editor ---------- */
@@ -2054,6 +2187,10 @@ syncThemeBtn();
 $('#lang').addEventListener('click',function(){setLang(lang==='sr'?'en':'sr');});
 
 /* init */
+(function(){
+  var nb=document.querySelector('nav button[data-v=notifs]');
+  if(nb){var bd=el('span','nbadge');bd.hidden=true;nb.appendChild(bd);}
+})();
 setSize(32);setColor(color);setTool('pen');applyStatic();
 document.body.classList.add('guest');
 if(!sb){$('#auth').hidden=false;$('#auth').textContent='Supabase library failed to load. Check your connection.';}

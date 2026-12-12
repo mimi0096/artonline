@@ -69,7 +69,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 
 nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav .in{max-width:470px;margin:0 auto;display:flex;justify-content:space-around}
-nav button{background:none;border:0;padding:12px 22px;color:var(--mut);display:grid;place-items:center}
+nav button{position:relative;flex:1;background:none;border:0;padding:12px 0;color:var(--mut);display:grid;place-items:center}
 nav button.on{color:var(--acc)}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%;text-align:center}
@@ -158,3 +158,10 @@ button.uc{cursor:pointer}
 #auth{max-width:470px;margin:0 auto;padding:12px 0}
 #auth .panel input{margin-bottom:4px}
 .finds .crowin{margin-bottom:8px}
+
+.nbadge{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc2);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.lnk{background:none;border:0;padding:0;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer}
+.lnk strong{color:var(--fg)}
+.acc.new{background:var(--sel);border-radius:10px;padding:8px;border-top-color:transparent}
+.who.wrap .nm b,.who.wrap .nm span{white-space:normal;overflow:visible}
+#v-search .panel,#v-notifs .panel{min-height:120px}
