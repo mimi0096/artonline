@@ -17,6 +17,8 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
   - **Nijanse po redu**: poredaj pločice od najtamnije do najsvjetlije, što manje poteza.
 - Korisnik koji nije VIP i klikne VIP igru vidi prozor: “VIP is currently only available to specific users that the owner chose. Sorry! :(”, a ispod sitnim slovima: “Daily Draw 1st place winners get VIP for a day!”.
 
+- Na vlastitom profilu padajući izbornik za prebacivanje naloga je sada iznad opisa (bio-a), ispod imena i broja pratilaca.
+
 ### Štednja prostora
 - Jedna logička kolona i jedna vremenska oznaka u tabeli profila, bez novih tabela. Igre su čist kod u pregledniku (rezultati u `localStorage`, kao i ostale igre).
 
