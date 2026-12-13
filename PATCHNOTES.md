@@ -4,6 +4,24 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v0.9.0 – Tagovi
+
+### Novo
+- Admini dobijaju tamnoplavi tag **ADMIN 🎨** (vlasnik i dalje ima OWNER 👑).
+- Owner i admini mogu korisnicima dodijeliti vlastiti tag: tekst (do 16 znakova, emoji dozvoljen) i boja (8 gotovih ili proizvoljna). Boja teksta se sama prilagođava boji taga.
+- U panelu za moderaciju svaki korisnik ima dugme “Tag” sa pregledom uživo, dugmetom za čuvanje i uklanjanje.
+- Tag se vidi uz ime svuda (feed, profil, komentari, pretraga, poruke).
+- Pravila: vlasniku se ne može dodati tag; tag adminu mijenja samo vlasnik; admini ne mogu napraviti tag koji sadrži “owner”, “vlasnik” ili “admin”.
+- Zahtijeva `update_v7.sql` (jednom u SQL Editoru, poslije v4).
+
+### Štednja prostora
+- Dvije kratke kolone u tabeli profila, bez novih tabela.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v7.sql`
+
+---
+
 ## v0.8.1 – Prazan profil
 
 ### Novo
