@@ -4,6 +4,24 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.4.0 – Daily Draw
+
+### Novo
+- U Igricama nova igra **Dnevni crtež (Daily Draw)**. Pix svaki dan zada istu temu svima (mijenja se u ponoć UTC), a ti nacrtaš crtež 24×24 u 16 boja.
+- Svako može igrati **samo jednom dnevno**; dugme “Igraj” se zaključa čim pošalješ crtež (provjerava i baza).
+- Dugme **Rang lista** prvo učitava “Svi”; na vrhu su dugmad **Svi** i **Prijatelji** (prijatelji = obostrano praćenje, uključujući tebe). Najviše pobjeda je prvo mjesto, jednak broj pobjeda dijeli mjesto.
+- Admini i vlasnik imaju dodatno dugme **Pregled crteža** (zadnjih 7 dana): mogu **ukloniti** neprimjeren crtež; samo vlasnik može **proglasiti pobjednika** dana (može se promijeniti, brojač se ispravlja). Ako se ukloni crtež pobjednika, pobjeda se poništava.
+- Crteže vide samo autor, admini i vlasnik.
+
+### Štednja prostora
+- Crtež je 576 znakova; crteži se sami brišu poslije 7 dana. Pobjede su jedan sitan red po igraču. Teme su u kodu (bez baze).
+- Zahtijeva `update_v11.sql` (jednom u SQL Editoru, poslije v10).
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v11.sql`
+
+---
+
 ## v1.3.0 – Pixel banneri
 
 ### Novo
