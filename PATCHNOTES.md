@@ -10,6 +10,8 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 - U “Uredi profil” > Banner, pored izbora fajla, novo dugme **“Vidi sve bannere”** otvara 10 gotovih pixel banera (zalazak sunca, noćno nebo, more, šuma, trešnjin cvijet, grad, pustinja, svemir, duga, planine). Klikom se bira; “Sačuvaj profil” ga postavlja.
 - Banner se vidi na vrhu profila (i tvog i tuđeg), oštro, bez zamućenja. “Ukloni banner” sada stvarno uklanja banner: profil bez banera ne prikazuje nikakav prostor ni zadani prelaz boja (u bazi ostaje prazno).
 
+- Banner je sada kao na TikToku: ide iza avatara i imena i postepeno se utapa u pozadinu stranice.
+
 ### Štednja prostora
 - U bazi se čuva samo tekst `pxb:N` (5 bajtova). Slike se crtaju iz koda (oko 5 KB ukupno), bez fajlova u pohrani.
 - Kad zamijeniš otpremljeni banner gotovim, stara slika se briše iz pohrane (kao i prije).
