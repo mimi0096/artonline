@@ -4,10 +4,22 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v0.8.1 – Prazan profil
+
+### Novo
+- Profil bez objava prikazuje “There's nothing here...” (na srpskom “Ovdje još nema ničega...”) i dugme “Make a post!” koje vodi u editor. Dugme koristi boje trenutne teme i sezone.
+- Dugme “Obriši nalog” je sada zaista na dnu profila, ispod mreže crteža.
+
+### Izmijenjeni fajlovi
+`app.js`
+
+---
+
 ## v0.8.0 – Brisanje naloga
 
 ### Novo
-- Na vlastitom profilu, na dnu: “Obriši nalog”. Za potvrdu treba upisati svoje korisničko ime.
+- Na dnu vlastitog profila je crveno dugme “Obriši nalog”. Otvara prozor u kojem se za potvrdu upisuje lozinka.
+- Prebacivanje naloga je sada padajući izbornik (klik na tvoje ime otvara listu naloga).
 - Trajno briše nalog, crteže, komentare, sviđanja, praćenja, partije, poruke i otpremljene slike. Prazni razgovori se brišu da ne zauzimaju prostor.
 - Vlasnik (owner) ne može obrisati nalog.
 - Zahtijeva `update_v6.sql` (jednom u SQL Editoru).
