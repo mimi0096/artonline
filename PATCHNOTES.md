@@ -4,6 +4,15 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v0.9.1 – Ravna dugmad u običnoj temi
+
+- Kad nije izabrana sezona, velika dugmad (“Objavi”, “Make a post!” i slična) više nisu gradijent, nego ravna boja malo svjetlija od pozadine, sa tekstom u boji teme. Sa izabranom sezonom ostaju kao prije.
+
+### Izmijenjeni fajlovi
+`style.css`
+
+---
+
 ## v0.9.0 – Tagovi
 
 ### Novo
