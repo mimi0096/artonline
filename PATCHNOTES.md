@@ -8,7 +8,8 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ### Novo
 - Novi tag **VIP 😎** sa zlatnim gradijentom (blago se presijava). Vidi se uz ime svuda gdje i ostali tagovi.
-- **Samo vlasnik** daje i skida stalni VIP: u Moderaciji, uz svakog korisnika, dugme “Daj VIP” / “Ukloni VIP”.
+- **Vlasnik (owner) je uvijek VIP**: automatski ima tag VIP 😎 i pristup VIP igrama, bez ikakve izmjene u bazi.
+- **Samo vlasnik** daje i skida stalni VIP drugima: u Moderaciji, uz svakog korisnika, dugme “Daj VIP” / “Ukloni VIP”.
 - Pobjednik dana u **Daily Draw-u** (1. mjesto) automatski dobija VIP na **24 sata** čim vlasnik proglasi pobjednika. Ako se pobjednik promijeni ili mu se crtež ukloni, dnevni VIP se skida. Stalni VIP se time ne dira.
 - Tri nove umjetničke igre u Igricama, samo za VIP:
   - **Mješač boja**: RGB klizačima pogodi ciljnu boju, 5 rundi.
