@@ -4,6 +4,47 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.3.0 – Pixel banneri
+
+### Novo
+- U “Uredi profil” > Banner, pored izbora fajla, novo dugme **“Vidi sve bannere”** otvara 10 gotovih pixel banera (zalazak sunca, noćno nebo, more, šuma, trešnjin cvijet, grad, pustinja, svemir, duga, planine). Klikom se bira; “Sačuvaj profil” ga postavlja.
+- Banner se vidi na vrhu profila (i tvog i tuđeg), oštro, bez zamućenja. “Ukloni banner” i dalje vraća zadani prelaz boja.
+
+### Štednja prostora
+- U bazi se čuva samo tekst `pxb:N` (5 bajtova). Slike se crtaju iz koda (oko 5 KB ukupno), bez fajlova u pohrani.
+- Kad zamijeniš otpremljeni banner gotovim, stara slika se briše iz pohrane (kao i prije).
+
+### Napomena
+- Zahtijeva `update_v10.sql` (jednom u SQL Editoru, poslije v9). Bez njega baza odbija gotove bannere.
+- Nije testirano u pregledniku; jedino je provjerena sintaksa JavaScripta i izgled banera.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v10.sql`
+
+---
+
+## v1.2.0 – Banner profila
+
+### Novo
+- U “Uredi profil” nova sekcija **Banner profila**: izabereš sliku, vidiš pregled i sačuvaš. “Ukloni banner” vraća zadani prelaz boja.
+- Banner se vidi na vrhu svakog profila (i tvog i tuđeg), iznad avatara.
+- Slika se sama isječe na odnos 3:1 i jako smanji.
+
+### Štednja prostora
+- Banner je 480×160 px i smanjuje se sve dok ne stane u oko **20 KB** (ranije bi 720×240 imao 30–60 KB).
+- Kad promijeniš ili ukloniš banner, stara slika se briše iz pohrane. Isto vrijedi za sliku u komentaru kad obrišeš komentar.
+- Avatar (otpremljena slika) je sada 96×96 px (ranije 128), a slike u komentarima najviše 320 px (ranije 360), uz jaču kompresiju.
+- Brisanje naloga već briše sve slike iz korisnikovog foldera, pa se banner briše zajedno s njim.
+- `update_v9.sql` dodatno ograničava svaku sliku u pohrani na 100 KB.
+
+### Sigurnost
+- Baza prihvata samo `https://` adrese za banner, a aplikacija ga prikazuje kao običnu sliku.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v9.sql`
+
+---
+
 ## v1.1.0 – Pixel ikone za profil
 
 ### Novo
