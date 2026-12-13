@@ -4,6 +4,38 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.1.0 – Pixel ikone za profil
+
+### Novo
+- U “Uredi profil” novo dugme “Vidi sve ikone” otvara 16 pixel ikona (mačka, pas, žaba, medvjed, pingvin, duh, robot, vanzemaljac, srce, zvijezda, gljiva, cvijet, mjesec, riba, dijamant, smajli). Klikom se bira ikona; “Sačuvaj” je postavlja kao profilnu sliku.
+- Ikona se vidi svuda gdje i profilna slika (feed, komentari, poruke, pretraga).
+
+### Štednja prostora
+- U bazi se čuva samo tekst `px:N` (3–4 bajta). Slike ikona se crtaju iz podataka u kodu (oko 2 KB ukupno), bez fajlova.
+- Kad zamijeniš otpremljenu sliku ikonom (ili drugom slikom, ili je ukloniš), stara slika se briše iz pohrane (zahtijeva `update_v6.sql`).
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`
+
+---
+
+## v1.0.0 – Upozorenja
+
+### Novo
+- Owner i admini mogu poslati upozorenje korisniku: naslov (do 40 znakova) i opis (do 300). Dugme “Upozori” je uz dugme “Tag” u panelu za moderaciju.
+- Korisnik vidi upozorenje kao iskačući prozor kad otvori aplikaciju (ili u roku od minut). Prozor se zatvara samo dugmetom “Razumijem”.
+- Zatvoreno upozorenje ostaje u obavještenjima (⚠️) da se može ponovo pročitati.
+- Pravila: vlasnika i sebe nije moguće upozoriti; admina može upozoriti samo vlasnik.
+- Zahtijeva `update_v8.sql` (jednom u SQL Editoru, poslije v4).
+
+### Štednja prostora
+- Upozorenja starija od 90 dana brišu se sama pri slanju novog; brišu se i zajedno sa nalogom.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v8.sql`
+
+---
+
 ## v0.9.1 – Ravna dugmad u običnoj temi
 
 - Kad nije izabrana sezona, velika dugmad (“Objavi”, “Make a post!” i slična) više nisu gradijent, nego ravna boja malo svjetlija od pozadine, sa tekstom u boji teme. Sa izabranom sezonom ostaju kao prije.
