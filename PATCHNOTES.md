@@ -4,6 +4,33 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v0.8.0 – Brisanje naloga
+
+### Novo
+- Na vlastitom profilu, na dnu: “Obriši nalog”. Za potvrdu treba upisati svoje korisničko ime.
+- Trajno briše nalog, crteže, komentare, sviđanja, praćenja, partije, poruke i otpremljene slike. Prazni razgovori se brišu da ne zauzimaju prostor.
+- Vlasnik (owner) ne može obrisati nalog.
+- Zahtijeva `update_v6.sql` (jednom u SQL Editoru).
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v6.sql`
+
+---
+
+## v0.7.1 – Pixel pozadine sezona
+
+### Novo
+- Svaka sezona ima pixel-art pozadinu: cvijeće (proljeće), sunce i valovi (ljeto), lišće (jesen), pahulje (zima).
+- Pozadina je ispod kartica, pa tekst ostaje čitljiv; u tamnom modu je blaža.
+
+### Štednja prostora
+- Uzorci su SVG ugrađen u CSS (oko 1 KB po sezoni), bez slika i bez dodatnih fajlova.
+
+### Izmijenjeni fajlovi
+`style.css`
+
+---
+
 ## v0.7.0 – Hashtagovi
 
 ### Novo
