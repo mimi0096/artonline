@@ -4,6 +4,45 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v0.7.0 – Hashtagovi
+
+### Novo
+- #tagovi u opisu objave postaju dugmad; klik otvara sve objave sa tim tagom.
+- Jedna pretraga za korisnike i hashtagove: ukucaš ime, @korisnika ili #tag i dobiješ obje liste odjednom (Hashtagovi i Korisnici).
+- Tag može imati slova sa č, ć, đ, š, ž, brojeve i donju crtu (do 30 znakova); ne razlikuje velika i mala slova. `#art` ne pronalazi `#artist`.
+
+### Štednja prostora
+- Hashtagovi se ne čuvaju nigdje posebno: žive u opisu objave (već ograničen na 120 znakova). Nema novih tabela, kolona ni indeksa, pa **nije potrebna SQL izmjena**.
+
+### Izmijenjeni fajlovi
+`style.css`, `app.js`
+
+---
+
+## v0.6.0 – Poruke
+
+### Novo
+- Dugme ✉ u headeru otvara poruke: lista razgovora sa oznakom nepročitanih i brojačem na dugmetu.
+- Privatne poruke samo među prijateljima (obostrano praćenje).
+- Grupe: do 10 članova, dodaješ samo svoje prijatelje, možeš napustiti grupu.
+- GIF: zalijepi Giphy link (ili direktan .gif sa Tenor-a ili Imgur-a). Čuva se samo link, ne slika.
+- Pozivi za igru (šah, UNO) iz privatnog razgovora: kartica sa stanjem partije i dugmetom “Otvori”.
+- Brisanje svojih poruka i brisanje/napuštanje razgovora.
+
+### Štednja prostora
+- Tekst do 500 znakova; GIF kao link; slike se ne šalju.
+- Po razgovoru ostaje najviše 100 poruka i ništa starije od 30 dana (briše se samo pri slanju nove poruke).
+- Kad zadnji član napusti razgovor, briše se cijeli razgovor.
+
+### Napomena
+- Pokreni `update_v5.sql` jednom u SQL Editoru (zahtijeva v4).
+- Nove poruke se provjeravaju svake 4 sekunde dok je razgovor otvoren, a nepročitane svakih 30 sekundi.
+
+### Izmijenjeni fajlovi
+`index.html`, `style.css`, `app.js`, `update_v5.sql`
+
+---
+
 ## v0.5.0 – Sezonske teme
 
 ### Novo
