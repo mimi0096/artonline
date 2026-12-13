@@ -4,6 +4,27 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.0 – Pix tutorial
+
+### Novo
+- Odmah poslije **registracije** novi korisnik dobija šarenog, crtanog vodiča: Pix (pixel robot) se ljulja, priča u oblačiću i vodi kroz 10 koraka (crtanje, speedpaint, feed, pretraga i prijatelji, igrice, Daily Draw, obavještenja i poruke, postavke).
+- Vodič sam otvara odgovarajući ekran i pulsirajućim krugom pokazuje dugme u navigaciji (ili ⚙︎). Na kraju je konfeti i prelazak na crtanje.
+- Dugmad: Preskoči, Nazad, Dalje; rade i tasteri ←, → i Esc. Poštuje "smanji pokrete".
+- Dvojezičan (srpski/engleski).
+- Tutorijal se može ponoviti u Postavkama (⚙︎).
+- Prijava na postojeći nalog ne pokreće tutorijal.
+
+### Štednja prostora
+- Bez novih tabela i kolona. Samo kratak ključ u `localStorage` dok se tutorijal ne prikaže. Animacije su CSS, konfeti se crta iz koda.
+
+### Napomena
+- Nije testirano u pregledniku.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`
+
+---
+
 ## v1.6.0 – Postavke
 
 ### Novo
