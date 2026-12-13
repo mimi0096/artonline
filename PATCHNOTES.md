@@ -4,6 +4,31 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.5.0 – VIP
+
+### Novo
+- Novi tag **VIP 😎** sa zlatnim gradijentom (blago se presijava). Vidi se uz ime svuda gdje i ostali tagovi.
+- **Samo vlasnik** daje i skida stalni VIP: u Moderaciji, uz svakog korisnika, dugme “Daj VIP” / “Ukloni VIP”.
+- Pobjednik dana u **Daily Draw-u** (1. mjesto) automatski dobija VIP na **24 sata** čim vlasnik proglasi pobjednika. Ako se pobjednik promijeni ili mu se crtež ukloni, dnevni VIP se skida. Stalni VIP se time ne dira.
+- Tri nove umjetničke igre u Igricama, samo za VIP:
+  - **Mješač boja**: RGB klizačima pogodi ciljnu boju, 5 rundi.
+  - **Pamti crtež**: zapamti raspored boja, pa ga oboji iz glave, 5 rundi (mreža raste od 3×3 do 5×5).
+  - **Nijanse po redu**: poredaj pločice od najtamnije do najsvjetlije, što manje poteza.
+- Korisnik koji nije VIP i klikne VIP igru vidi prozor: “VIP is currently only available to specific users that the owner chose. Sorry! :(”, a ispod sitnim slovima: “Daily Draw 1st place winners get VIP for a day!”.
+
+### Štednja prostora
+- Jedna logička kolona i jedna vremenska oznaka u tabeli profila, bez novih tabela. Igre su čist kod u pregledniku (rezultati u `localStorage`, kao i ostale igre).
+
+### Napomena
+- Zahtijeva `update_v14.sql` (jednom u SQL Editoru, poslije v4, v11 i v13). Zamjenjuje funkcije `dd_pick` i `dd_remove` iz v11.
+- VIP igre su zaključane u aplikaciji (klijent); kako su sve solo i bez baze, nema podataka koje bi trebalo štititi na serveru.
+- Provjereno u pregledniku bez servera: sve tri igre prolaze do kraja, a prozor i zaključavanje rade. Nije provjereno sa pravom bazom.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v14.sql`
+
+---
+
 ## v1.4.0 – Daily Draw
 
 ### Novo
