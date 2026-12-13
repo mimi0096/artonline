@@ -4,6 +4,22 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.6.0 – Postavke
+
+### Novo
+- U gornjem desnom uglu je sada jedno dugme **⚙︎ Postavke**. U njemu su na jednom mjestu **jezik, tema (svijetla/tamna), sezona i muzika**; uz svaku stavku piše trenutno stanje.
+- Dugme ✉ za poruke ostaje u headeru (sa brojačem nepročitanih), jer nije postavka.
+- Postavke rade i prije prijave: na ekranu za prijavu dugme ⚙︎ otvara isti panel.
+- Ponovni klik na ⚙︎ vraća na ekran na kojem si bio.
+
+### Štednja prostora
+- Nema novih tabela ni kolona. Postojeća dugmad su samo premještena, pa se pamte iste postavke kao i prije.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`
+
+---
+
 ## v1.5.0 – VIP
 
 ### Novo
