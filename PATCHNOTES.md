@@ -9,6 +9,7 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 ### Novo
 - Na dnu **Postavki (⚙︎)** je sada crveno dugme **Obriši nalog**. Otvara isti prozor sa potvrdom lozinkom kao dugme na profilu.
 - Vlasnik (owner) i dalje ne može obrisati nalog, pa mu se dugme ne prikazuje. Gostima (neprijavljeni) se ne prikazuje.
+- Dugme je **uklonjeno sa dna profila**; sada postoji samo u Postavkama.
 
 ### Izmijenjeni fajlovi
 `app.js`
