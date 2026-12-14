@@ -4,6 +4,17 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.1 – Obriši nalog u Postavkama
+
+### Novo
+- Na dnu **Postavki (⚙︎)** je sada crveno dugme **Obriši nalog**. Otvara isti prozor sa potvrdom lozinkom kao dugme na profilu.
+- Vlasnik (owner) i dalje ne može obrisati nalog, pa mu se dugme ne prikazuje. Gostima (neprijavljeni) se ne prikazuje.
+
+### Izmijenjeni fajlovi
+`app.js`
+
+---
+
 ## v1.7.0 – Pix tutorial
 
 ### Novo
