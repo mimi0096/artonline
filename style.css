@@ -43,3 +43,8 @@
 @keyframes tutfall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
 @media(min-width:900px){.tut{bottom:28px}}
 @media(prefers-reduced-motion:reduce){.tutcard,.tutpix,.tutprop,.tutbub.pop,.tuthl{animation:none}.tutconf{display:none}}
+
+/* Message delivered / seen */
+.mtick{font-size:11px;line-height:1;margin-top:3px;text-align:right;opacity:.7;letter-spacing:.2px;white-space:nowrap;transition:opacity .25s,color .25s}
+.mtick.part{opacity:.9}
+.mtick.seen{opacity:1;color:#aef6ff;font-weight:700}
