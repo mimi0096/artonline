@@ -4,6 +4,15 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.1 – Izbor jezika
+
+- U Postavkama red **Jezik** sada ima dvije opcije, **Srpski** i **English** (izabrana je istaknuta), umjesto jednog dugmeta koje samo prebacuje.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`
+
+---
+
 ## v1.7.0 – Veliki tekst i prekidač za muziku
 
 ### Novo
