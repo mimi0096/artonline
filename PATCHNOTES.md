@@ -4,6 +4,15 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.2 – Engleski kao zadani jezik
+
+- Aplikacija se sada prvi put otvara na **engleskom**. Ko želi, u Postavkama > Jezik izabere **Crnogorski**; izbor se pamti. Korisnici koji su već izabrali jezik zadržavaju svoj izbor.
+
+### Izmijenjeni fajlovi
+`app.js`, `index.html`
+
+---
+
 ## v1.7.1 – Izbor jezika
 
 - U Postavkama red **Jezik** sada ima dvije opcije, **Crnogorski** i **English** (izabrana je istaknuta), umjesto jednog dugmeta koje samo prebacuje.
