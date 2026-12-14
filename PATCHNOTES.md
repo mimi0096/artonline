@@ -4,6 +4,18 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.8.1 – Font sa č, ć, đ, š, ž
+
+### Ispravka
+- Fredoka (v1.8.0) zapravo nema slova **č, ć, đ** (ima samo š i ž), pa su se ta slova crtala drugim, ružnim fontom. Provjereno u samim fajlovima fonta.
+- Novi font za cijeli sajt: **Quicksand** (zaobljen, mekan, lijep). Provjereno da ima sva slova: č ć đ š ž i velika Č Ć Đ Š Ž. Silkscreen ostaje samo za logo.
+- Browser sam učitava samo potrebne dijelove fonta, pa je prostor i brzina isti kao prije.
+
+### Izmijenjeni fajlovi
+`index.html`, `style.css`
+
+---
+
 ## v1.8.0 – Novi font i profil u kutiji
 
 ### Novo
