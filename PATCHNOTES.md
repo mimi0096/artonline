@@ -4,6 +4,18 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.8.0 – Novi font i profil u kutiji
+
+### Novo
+- Novi font: **Fredoka** (zaobljen, razigran, podržava č, ć, đ, š, ž). Silkscreen ostaje samo za logo.
+- Profil je sada u **kutiji** (kartica sa okvirom i zaobljenim uglovima) koja se jasno odvaja od pozadine. Banner je unutar kutije i **utapa se u boju kutije** (a ne u pozadinu stranice). Isto radi sa sezonama, tamnim modom i bez banera.
+- Avatar ima obrub u boji kutije, pa se čisto odvaja od banera.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `index.html`
+
+---
+
 ## v1.7.2 – Engleski kao zadani jezik
 
 - Aplikacija se sada prvi put otvara na **engleskom**. Ko želi, u Postavkama > Jezik izabere **Crnogorski**; izbor se pamti. Korisnici koji su već izabrali jezik zadržavaju svoj izbor.
