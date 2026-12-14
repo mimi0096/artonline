@@ -4,6 +4,16 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.4 – Ikona sajta
+
+- Nova pixel ikona (četkica za slikanje na ljubičastoj podlozi) za karticu preglednika, prečicu na početnom ekranu i instalaciju kao aplikaciju.
+- Dodati fajlovi: `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest`. Stavi ih u isti folder kao `index.html`.
+
+### Izmijenjeni fajlovi
+`index.html`
+
+---
+
 ## v1.7.3 – Uklonjeno ✉ iz headera
 
 - Maknuto je dugme ✉ u gornjem desnom uglu (nije radilo ništa). Poruke se i dalje otvaraju iz obavještenja (🔔, ikona pored naslova), a brojač nepročitanih je na zvoncu.
