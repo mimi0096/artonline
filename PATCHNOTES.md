@@ -12,6 +12,8 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 - Svaka sezona ima svoj karakter: zadano (lo-fi, 72 BPM), proljeće (svijetlo, 84), ljeto (razigrano, 92, sa zakašnjelim basom), jesen (toplo, 68, jači swing), zima (ambijent bez bubnjeva, 58, zvončići).
 - Dugme za muziku, pamćenje izbora, promjena sa sezonom i pauziranje kad se kartica sakrije rade isto kao prije.
 
+- **Ispravka:** isključivanje muzike sada utišava zvuk odmah (kratko stišavanje pa gašenje zvučnog konteksta), umjesto da se doigravaju započeti akordi i jeka. Prije je zvuk stvarno nestajao tek pri prelasku na drugu karticu.
+
 ### Štednja prostora
 - Sve se sintetiše u pregledniku (Web Audio), nema audio fajlova.
 
