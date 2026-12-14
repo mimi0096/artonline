@@ -4,105 +4,15 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
-## v1.7.5 – Bolja pozadinska muzika
+## v1.7.0 – Veliki tekst i prekidač za muziku
 
 ### Novo
-- Potpuno nov zvuk: umjesto oštrog "chiptune" pištanja sada je topli lo-fi / ambijentalni zvuk: mekani akordi (pad), dubok bas, nježni bubnjevi (kick, šum-snare, hi-hat), melodija sa jekom (delay) i reverbom.
-- Melodija se **mijenja pri svakom krugu** (progresija od 4 akorda se ponavlja, a melodija je uvijek nova), pa se ne ponavlja dosadno.
-- Svaka sezona ima svoj karakter: zadano (lo-fi, 72 BPM), proljeće (svijetlo, 84), ljeto (razigrano, 92, sa zakašnjelim basom), jesen (toplo, 68, jači swing), zima (ambijent bez bubnjeva, 58, zvončići).
-- Dugme za muziku, pamćenje izbora, promjena sa sezonom i pauziranje kad se kartica sakrije rade isto kao prije.
-
-- **Ispravka:** isključivanje muzike sada utišava zvuk odmah (kratko stišavanje pa gašenje zvučnog konteksta), umjesto da se doigravaju započeti akordi i jeka. Prije je zvuk stvarno nestajao tek pri prelasku na drugu karticu.
-
-### Štednja prostora
-- Sve se sintetiše u pregledniku (Web Audio), nema audio fajlova.
-
-### Napomena
-- Provjereno je renderovanjem svake sezone bez zvučnika (bez grešaka, bez klipovanja). Nije slušano uživo, pa jačina i ukus mogu tražiti dotjerivanje.
+- U **Postavkama** novi red **Veliki tekst** sa prekidačem: povećava slova u cijeloj aplikaciji za oko 20% (za one koji slabije vide sitna slova). Logo, ikone, dugmad u zaglavlju i UNO karte ostaju iste veličine da se ništa ne razjuri.
+- **Muzika** je sada prekidač (uključeno/isključeno) umjesto dugmeta. Radi isto kao prije (isti ključ u pregledniku).
+- Oba izbora se pamte; veliki tekst se primjenjuje odmah pri učitavanju stranice (`index.html` ima jedan red više), bez bljeska sitnog teksta.
 
 ### Izmijenjeni fajlovi
-`app.js`
-
----
-
-## v1.7.4 – Ikona sajta
-
-- Nova pixel ikona (četkica za slikanje na ljubičastoj podlozi) za karticu preglednika, prečicu na početnom ekranu i instalaciju kao aplikaciju.
-- Dodati fajlovi: `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.webmanifest`. Stavi ih u isti folder kao `index.html`.
-
-### Izmijenjeni fajlovi
-`index.html`
-
----
-
-## v1.7.3 – Uklonjeno ✉ iz headera
-
-- Maknuto je dugme ✉ u gornjem desnom uglu (nije radilo ništa). Poruke se i dalje otvaraju iz obavještenja (🔔, ikona pored naslova), a brojač nepročitanih je na zvoncu.
-
-### Izmijenjeni fajlovi
-`index.html`
-
----
-
-## v1.7.2 – Tema: "Kao uređaj"
-
-### Novo
-- Dugme za temu u Postavkama sada ima tri stanja: **Kao uređaj** (◐), **Svijetla** (☀︎) i **Tamna** (☾). Klik ih mijenja redom.
-- "Kao uređaj" prati postavku uređaja (svijetli/tamni mod sistema) i mijenja se sama kad se ona promijeni.
-- Nema novih ključeva: izbor "Kao uređaj" samo briše sačuvanu temu (`artonline_theme`).
-- **Kao uređaj je zadano za sve**, i za nove i za postojeće korisnike. Jednokratno se briše ranije sačuvan izbor teme (zastavica `artonline_theme_auto`), pa svi kreću od "Kao uređaj" i mogu je promijeniti kad žele.
-
-### Izmijenjeni fajlovi
-`app.js`, `index.html`
-
----
-
-## v1.7.1 – Obriši nalog u Postavkama
-
-### Novo
-- Na dnu **Postavki (⚙︎)** je sada crveno dugme **Obriši nalog**. Otvara isti prozor sa potvrdom lozinkom kao dugme na profilu.
-- Vlasnik (owner) i dalje ne može obrisati nalog, pa mu se dugme ne prikazuje. Gostima (neprijavljeni) se ne prikazuje.
-- Dugme je **uklonjeno sa dna profila**; sada postoji samo u Postavkama.
-
-### Izmijenjeni fajlovi
-`app.js`
-
----
-
-## v1.7.0 – Pix tutorial
-
-### Novo
-- Odmah poslije **registracije** novi korisnik dobija šarenog, crtanog vodiča: Pix (pixel robot) se ljulja, priča u oblačiću i vodi kroz 10 koraka (crtanje, speedpaint, feed, pretraga i prijatelji, igrice, Daily Draw, obavještenja i poruke, postavke).
-- Vodič sam otvara odgovarajući ekran i pulsirajućim krugom pokazuje dugme u navigaciji (ili ⚙︎). Na kraju je konfeti i prelazak na crtanje.
-- Dugmad: Preskoči, Nazad, Dalje; rade i tasteri ←, → i Esc. Poštuje "smanji pokrete".
-- Dvojezičan (srpski/engleski).
-- Tutorijal se može ponoviti u Postavkama (⚙︎).
-- Prijava na postojeći nalog ne pokreće tutorijal.
-
-### Štednja prostora
-- Bez novih tabela i kolona. Samo kratak ključ u `localStorage` dok se tutorijal ne prikaže. Animacije su CSS, konfeti se crta iz koda.
-
-### Napomena
-- Nije testirano u pregledniku.
-
-### Izmijenjeni fajlovi
-`app.js`, `style.css`
-
----
-
-## v1.6.0 – Postavke
-
-### Novo
-- U gornjem desnom uglu je sada jedno dugme **⚙︎ Postavke**. U njemu su na jednom mjestu **jezik, tema (svijetla/tamna), sezona i muzika**; uz svaku stavku piše trenutno stanje.
-- Dugme ✉ za poruke ostaje u headeru (sa brojačem nepročitanih), jer nije postavka.
-- Postavke rade i prije prijave: na ekranu za prijavu dugme ⚙︎ otvara isti panel.
-- Ponovni klik na ⚙︎ vraća na ekran na kojem si bio.
-
-### Štednja prostora
-- Nema novih tabela ni kolona. Postojeća dugmad su samo premještena, pa se pamte iste postavke kao i prije.
-
-### Izmijenjeni fajlovi
-`app.js`, `style.css`
+`app.js`, `style.css`, `index.html`
 
 ---
 
