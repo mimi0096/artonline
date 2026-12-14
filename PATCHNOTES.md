@@ -4,6 +4,25 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.5 – Bolja pozadinska muzika
+
+### Novo
+- Potpuno nov zvuk: umjesto oštrog "chiptune" pištanja sada je topli lo-fi / ambijentalni zvuk: mekani akordi (pad), dubok bas, nježni bubnjevi (kick, šum-snare, hi-hat), melodija sa jekom (delay) i reverbom.
+- Melodija se **mijenja pri svakom krugu** (progresija od 4 akorda se ponavlja, a melodija je uvijek nova), pa se ne ponavlja dosadno.
+- Svaka sezona ima svoj karakter: zadano (lo-fi, 72 BPM), proljeće (svijetlo, 84), ljeto (razigrano, 92, sa zakašnjelim basom), jesen (toplo, 68, jači swing), zima (ambijent bez bubnjeva, 58, zvončići).
+- Dugme za muziku, pamćenje izbora, promjena sa sezonom i pauziranje kad se kartica sakrije rade isto kao prije.
+
+### Štednja prostora
+- Sve se sintetiše u pregledniku (Web Audio), nema audio fajlova.
+
+### Napomena
+- Provjereno je renderovanjem svake sezone bez zvučnika (bez grešaka, bez klipovanja). Nije slušano uživo, pa jačina i ukus mogu tražiti dotjerivanje.
+
+### Izmijenjeni fajlovi
+`app.js`
+
+---
+
 ## v1.7.4 – Ikona sajta
 
 - Nova pixel ikona (četkica za slikanje na ljubičastoj podlozi) za karticu preglednika, prečicu na početnom ekranu i instalaciju kao aplikaciju.
