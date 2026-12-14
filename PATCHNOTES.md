@@ -4,6 +4,18 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.2 – Tema: "Kao uređaj"
+
+### Novo
+- Dugme za temu u Postavkama sada ima tri stanja: **Kao uređaj** (◐), **Svijetla** (☀︎) i **Tamna** (☾). Klik ih mijenja redom.
+- "Kao uređaj" prati postavku uređaja (svijetli/tamni mod sistema) i mijenja se sama kad se ona promijeni.
+- Nema novih ključeva: izbor "Kao uređaj" samo briše sačuvanu temu (`artonline_theme`).
+
+### Izmijenjeni fajlovi
+`app.js`
+
+---
+
 ## v1.7.1 – Obriši nalog u Postavkama
 
 ### Novo
