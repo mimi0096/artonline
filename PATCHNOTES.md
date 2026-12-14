@@ -4,15 +4,25 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.7.3 – Uklonjeno ✉ iz headera
+
+- Maknuto je dugme ✉ u gornjem desnom uglu (nije radilo ništa). Poruke se i dalje otvaraju iz obavještenja (🔔, ikona pored naslova), a brojač nepročitanih je na zvoncu.
+
+### Izmijenjeni fajlovi
+`index.html`
+
+---
+
 ## v1.7.2 – Tema: "Kao uređaj"
 
 ### Novo
 - Dugme za temu u Postavkama sada ima tri stanja: **Kao uređaj** (◐), **Svijetla** (☀︎) i **Tamna** (☾). Klik ih mijenja redom.
 - "Kao uređaj" prati postavku uređaja (svijetli/tamni mod sistema) i mijenja se sama kad se ona promijeni.
 - Nema novih ključeva: izbor "Kao uređaj" samo briše sačuvanu temu (`artonline_theme`).
+- **Kao uređaj je zadano za sve**, i za nove i za postojeće korisnike. Jednokratno se briše ranije sačuvan izbor teme (zastavica `artonline_theme_auto`), pa svi kreću od "Kao uređaj" i mogu je promijeniti kad žele.
 
 ### Izmijenjeni fajlovi
-`app.js`
+`app.js`, `index.html`
 
 ---
 
