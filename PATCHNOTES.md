@@ -4,6 +4,20 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.8.2 – Glađe animacije
+
+### Novo
+- Glatkije prelazi pri promjeni ekrana (blagi fade), otvaranju padajućih djelova (komentari, uređivanje, ikone, baneri) i prozora (modal se pojavljuje sa lagnim "pop" efektom).
+- Dugmad, kartice, ikone u navigaciji i boje imaju mekane prelaze i osjećaj pritiska (lagano smanjenje pri kliku).
+- Obavještenje (toast) sada klizi nagore dok se pojavljuje.
+- Prekidači i polja za unos imaju bolje usklađene prelaze.
+- Poštuje se postavka "smanji animacije" na uređaju (sve novo se tada gasi).
+
+### Izmijenjeni fajlovi
+`style.css` (samo dodato na kraj; ništa postojeće nije mijenjano, `app.js` i `index.html` netaknuti)
+
+---
+
 ## v1.8.1 – Font sa č, ć, đ, š, ž
 
 ### Ispravka

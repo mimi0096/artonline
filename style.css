@@ -8,3 +8,25 @@
 .tag.r4{background:#ff9f1c;color:#3a2100}
 .tag.r5{background:linear-gradient(135deg,#00c2ff,#6c3bff);color:#fff}
 .tag.r6{background:linear-gradient(135deg,#ff3d81,#ff9f1c);color:#fff}
+
+/* v1.8.2 Smoother animations (additive, CSS only) */
+:root{--ease:cubic-bezier(.22,.61,.36,1);--spring:cubic-bezier(.34,1.4,.64,1)}
+.tb,.sg,.pill,.like,.sw,.star,.gcard,.primary,.theme,.ghost,.lnk,.icb,.bpb,.vgt,.ucol,.attach,.dbtn{transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease),opacity .18s var(--ease),filter .18s var(--ease),transform .14s var(--ease)}
+.tb:not(:disabled):active,.sg:not(:disabled):active,.pill:not(:disabled):active,.primary:active,.gcard:active,.theme:active,.sw:active,.star:active,.icb:active,.bpb:active,.dbtn:active{transform:scale(.96)}
+.like:active{transform:scale(.85)}
+nav button{transition:background-color .15s var(--ease),color .18s var(--ease)}
+nav button svg{transition:transform .22s var(--spring)}
+nav button.on svg{transform:scale(1.07)}
+nav button:active svg{transform:scale(.86)}
+@keyframes aoview{from{opacity:0}to{opacity:1}}
+@keyframes aodrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes aopop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.app>section:not([hidden]),#auth:not([hidden]){animation:aoview .22s var(--ease)}
+.accdd:not([hidden]),.tagedit:not([hidden]),.minfo:not([hidden]),.icongrid:not([hidden]),.bgrid:not([hidden]),.csec:not([hidden]){animation:aodrop .2s var(--ease)}
+.modal{animation:aoview .18s ease-out}
+.modal .mbox{animation:aopop .26s var(--spring)}
+#toast{transform:translate(-50%,10px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+#toast.on{transform:translate(-50%,0)}
+.switch,.switch:after{transition-timing-function:var(--ease)}
+.panel input[type=text],.panel input[type=password],.panel textarea,.crowin input[type=text]{transition:border-color .18s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}
+@media(prefers-reduced-motion:reduce){.app>section,#auth,.accdd,.tagedit,.minfo,.icongrid,.bgrid,.csec,.modal,.modal .mbox{animation:none!important}.tb,.sg,.pill,.like,.sw,.star,.gcard,.primary,.theme,.ghost,.lnk,.icb,.bpb,.vgt,.ucol,.attach,.dbtn,nav button svg{transition:none}.tb:active,.sg:active,.pill:active,.primary:active,.gcard:active,.theme:active,.sw:active,.star:active,.icb:active,.bpb:active,.dbtn:active,.like:active,nav button:active svg,nav button.on svg{transform:none}#toast,#toast.on{transform:translate(-50%,0);transition:opacity .01s}}
