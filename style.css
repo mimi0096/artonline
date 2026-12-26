@@ -30,3 +30,9 @@ nav button:active svg{transform:scale(.86)}
 .switch,.switch:after{transition-timing-function:var(--ease)}
 .panel input[type=text],.panel input[type=password],.panel textarea,.crowin input[type=text]{transition:border-color .18s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}
 @media(prefers-reduced-motion:reduce){.app>section,#auth,.accdd,.tagedit,.minfo,.icongrid,.bgrid,.csec,.modal,.modal .mbox{animation:none!important}.tb,.sg,.pill,.like,.sw,.star,.gcard,.primary,.theme,.ghost,.lnk,.icb,.bpb,.vgt,.ucol,.attach,.dbtn,nav button svg{transition:none}.tb:active,.sg:active,.pill:active,.primary:active,.gcard:active,.theme:active,.sw:active,.star:active,.icb:active,.bpb:active,.dbtn:active,.like:active,nav button:active svg,nav button.on svg{transform:none}#toast,#toast.on{transform:translate(-50%,0);transition:opacity .01s}}
+
+/* message requests */
+.ghead .reqbtn{padding:6px 10px;font-size:13px}
+.reqbar{margin-top:10px}
+.reqrow{flex-wrap:wrap}
+.reqrow .settx,.reqrow .langseg{flex:1 1 100%;flex-wrap:wrap}

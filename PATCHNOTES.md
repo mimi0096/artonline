@@ -4,6 +4,23 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.9.0 – Zahtjevi za poruke
+
+### Novo
+- Na tuđem profilu dugme **Poruka**. Ako niste prijatelji, poruka stiže kao zahtjev.
+- U Porukama, pored naslova, dugme **Zahtjevi**: otvoriš, pa **Prihvati** ili **Obriši**.
+- U Postavkama **Zahtjevi za poruke**: Svi (zadano), Zajednički prijatelji (imate bar jednog), Niko.
+- Dok zahtjev nije prihvaćen može se slati samo tekst.
+
+### Napomena
+- Pokreni `update_v16.sql` **prije** postavljanja novog `app.js`.
+- Nije testirano u pregledniku ni na bazi; provjerena je samo sintaksa JavaScripta.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v16.sql`
+
+---
+
 ## v1.8.2 – Glađe animacije
 
 ### Novo
