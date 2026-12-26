@@ -36,3 +36,7 @@ nav button:active svg{transform:scale(.86)}
 .reqbar{margin-top:10px}
 .reqrow{flex-wrap:wrap}
 .reqrow .settx,.reqrow .langseg{flex:1 1 100%;flex-wrap:wrap}
+
+/* pinned posts */
+.grid button.pinned{position:relative}
+.grid button.pinned::after{content:"📌";position:absolute;top:4px;right:4px;font-size:14px;line-height:1;pointer-events:none}

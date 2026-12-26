@@ -4,6 +4,33 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.10.1 – Brisanje razgovora
+
+### Ispravka
+- “Obriši razgovor” više ne pretvara osobu u “?” kod sagovornika: razgovor se sakriva samo kod onoga ko ga briše.
+
+### Napomena
+- Pokreni `update_v18.sql` **prije** postavljanja novog `app.js`.
+
+### Izmijenjeni fajlovi
+`app.js`, `update_v18.sql`
+
+---
+
+## v1.10.0 – Zakačene objave
+
+### Novo
+- Na svom crtežu dugme **Zakači** / **Otkači** (najviše 3).
+- Zakačeni crteži su prvi na profilu i imaju oznaku 📌.
+
+### Napomena
+- Pokreni `update_v17.sql` **prije** postavljanja novog `app.js`.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v17.sql`
+
+---
+
 ## v1.9.0 – Zahtjevi za poruke
 
 ### Novo
