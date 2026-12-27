@@ -4,6 +4,17 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.16.0 – Kartice na profilu
+
+### Novo
+- Profil ima dvije kartice: **Objave** i **Flipix**. Klik na Flipix u profilu otvara ga.
+- Prazna kartica piše “Ovdje još nema ničega...”, a na svom profilu ima i dugme za novu objavu ili Flipix.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`
+
+---
+
 ## v1.13.0 – VIP okviri
 
 ### Novo

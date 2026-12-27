@@ -105,3 +105,9 @@ nav button:active svg{transform:scale(.86)}
 .flwho{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;font:inherit;cursor:pointer}
 .flsheet .mbox{display:flex;flex-direction:column;max-height:80vh}
 .fllist{overflow-y:auto;min-height:80px;margin:8px 0}
+
+/* Profile tabs: posts / Flipix */
+.ptabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.ptab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px;color:var(--mut);font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ptab.on{color:var(--fg);border-bottom-color:var(--acc)}
+.grid .flthumb .flcv{width:100%;max-width:none;height:100%}
