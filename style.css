@@ -50,3 +50,6 @@ nav button:active svg{transform:scale(.86)}
 .gplus{display:block;margin:10px 0 0;width:40px;height:40px;padding:0;font-size:22px;line-height:1}
 .gdrop{margin-top:6px;max-height:240px;overflow-y:auto;border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:0 10px}
 .gdrop[hidden]{display:none}
+
+/* group system messages */
+.msys{align-self:center;text-align:center;font-size:12px;opacity:.65;margin:8px auto}

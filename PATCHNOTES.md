@@ -4,6 +4,20 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.12.0 – Obavijesti u grupi
+
+### Novo
+- U chatu grupe piše kad neko napusti grupu, bude izbačen ili dobije admina.
+- Dodavanje prijatelja u grupu je sada iza dugmeta **+**.
+
+### Napomena
+- Pokreni `update_v20.sql`.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v20.sql`
+
+---
+
 ## v1.11.0 – Slike i admini grupa
 
 ### Novo
