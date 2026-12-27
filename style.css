@@ -45,3 +45,8 @@ nav button:active svg{transform:scale(.86)}
 .gbtns{display:flex;gap:6px;margin-left:auto}
 .gbtns .tb{padding:6px 10px;font-size:13px}
 .gadm{font-size:12px;font-weight:700;color:var(--acc)}
+
+/* add member dropdown */
+.gplus{display:block;margin:10px 0 0;width:40px;height:40px;padding:0;font-size:22px;line-height:1}
+.gdrop{margin-top:6px;max-height:240px;overflow-y:auto;border:1px solid rgba(127,127,127,.3);border-radius:12px;padding:0 10px}
+.gdrop[hidden]{display:none}
