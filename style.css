@@ -114,3 +114,18 @@ nav button:active svg{transform:scale(.86)}
 
 /* Flipix: keep the username readable on light animations */
 .flinfo{width:fit-content;max-width:calc(100% - 86px);padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.6)}
+
+/* Phones: Search and Notifications sit in the top bar, leaving 5 buttons at the bottom */
+@media(max-width:899px){
+  nav .in button[data-v=search],nav .in button[data-v=notifs]{position:fixed;flex:none;width:38px;height:38px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--bg);color:var(--fg);top:calc(env(safe-area-inset-top,0px) + 10px);--edge:max(16px,calc(50% - 219px))}
+  nav .in button[data-v=notifs]{right:calc(var(--edge) + 46px)}
+  nav .in button[data-v=search]{right:calc(var(--edge) + 92px)}
+  nav .in button[data-v=search].on,nav .in button[data-v=notifs].on{color:var(--acc);border-color:var(--acc)}
+  nav .in button[data-v=search] svg,nav .in button[data-v=notifs] svg{width:20px;height:20px}
+  nav .in button[data-v=notifs] .nbadge{top:-5px;left:auto;right:-5px}
+}
+@media(max-width:480px){
+  nav .in button[data-v=search],nav .in button[data-v=notifs]{width:34px;height:34px;top:calc(env(safe-area-inset-top,0px) + 8px);--edge:12px}
+  nav .in button[data-v=notifs]{right:calc(var(--edge) + 40px)}
+  nav .in button[data-v=search]{right:calc(var(--edge) + 80px)}
+}
