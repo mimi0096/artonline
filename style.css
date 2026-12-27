@@ -86,3 +86,22 @@ nav button:active svg{transform:scale(.86)}
 
 /* boost: header buttons may wrap on narrow screens */
 .post .ph{flex-wrap:wrap}
+
+/* Flipix */
+.fltop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flbox{height:calc(100vh - 210px);height:calc(100dvh - 210px);min-height:360px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;border-radius:16px}
+.flit{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#111118;color:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;margin-bottom:8px}
+.flit .mut{color:#c9c9d6}
+.flstage{width:100%;max-height:100%}
+.flcv{display:block;width:100%;max-width:min(100%,60vh);aspect-ratio:1;margin:0 auto;image-rendering:pixelated;background:#fff}
+.flprog{height:4px;background:rgba(255,255,255,.2)}
+.flprog i{display:block;height:100%;width:0;background:#ff3d81}
+.flside{position:absolute;right:8px;bottom:14px;display:flex;flex-direction:column;gap:10px;align-items:center;z-index:2}
+.flact{display:flex;flex-direction:column;align-items:center;min-width:54px;padding:6px 4px;border:0;border-radius:14px;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:12px;cursor:pointer}
+.flact.liked .flic{color:#ff3d81}
+.flic{font-size:24px;line-height:1.1}
+.flinfo{position:absolute;left:10px;right:76px;bottom:12px;z-index:1;text-shadow:0 1px 3px #000}
+.flinfo p{margin:6px 0 2px;overflow-wrap:anywhere}
+.flwho{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#fff;font:inherit;cursor:pointer}
+.flsheet .mbox{display:flex;flex-direction:column;max-height:80vh}
+.fllist{overflow-y:auto;min-height:80px;margin:8px 0}

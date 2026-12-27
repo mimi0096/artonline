@@ -17,6 +17,19 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.15.0 – Flipix
+
+### Novo
+- Nova kartica **Flipix**: pixel animacije od 5 sekundi (2–20 kadrova, 24×24), sa sviđanjima, komentarima i dijeljenjem linka.
+
+### Napomena
+- Pokreni `update_v23.sql` i postavi novi `index.html`, `app.js` i `style.css`.
+
+### Izmijenjeni fajlovi
+`index.html`, `app.js`, `style.css`, `update_v23.sql`
+
+---
+
 ## v1.14.0 – VIP boost
 
 ### Novo
