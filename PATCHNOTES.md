@@ -17,6 +17,20 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.14.0 – VIP boost
+
+### Novo
+- Početna sada prikazuje crteže svih korisnika, ne samo onih koje pratiš.
+- VIP može boostovati svoj crtež na 24 sata (jedan aktivan boost). Boostovani crteži idu bliže vrhu feeda (najviše 3 po feedu).
+
+### Napomena
+- Pokreni `update_v22.sql`.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v22.sql`
+
+---
+
 ## v1.12.1 – Pix ocjenjuje crtež
 
 ### Promjena

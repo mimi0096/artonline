@@ -83,3 +83,6 @@ nav button:active svg{transform:scale(.86)}
 .rbtn{display:grid;place-items:center;height:52px;padding:0;background:none;border:2px solid transparent;border-radius:12px;cursor:pointer}
 .rbtn.on{border-color:var(--acc)}
 .rbtn .av{width:34px;height:34px;font-size:15px}
+
+/* boost: header buttons may wrap on narrow screens */
+.post .ph{flex-wrap:wrap}
