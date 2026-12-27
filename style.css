@@ -111,3 +111,6 @@ nav button:active svg{transform:scale(.86)}
 .ptab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px;color:var(--mut);font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ptab.on{color:var(--fg);border-bottom-color:var(--acc)}
 .grid .flthumb .flcv{width:100%;max-width:none;height:100%}
+
+/* Flipix: keep the username readable on light animations */
+.flinfo{width:fit-content;max-width:calc(100% - 86px);padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.6)}
