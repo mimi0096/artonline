@@ -40,3 +40,8 @@ nav button:active svg{transform:scale(.86)}
 /* pinned posts */
 .grid button.pinned{position:relative}
 .grid button.pinned::after{content:"📌";position:absolute;top:4px;right:4px;font-size:14px;line-height:1;pointer-events:none}
+
+/* group admins */
+.gbtns{display:flex;gap:6px;margin-left:auto}
+.gbtns .tb{padding:6px 10px;font-size:13px}
+.gadm{font-size:12px;font-weight:700;color:var(--acc)}

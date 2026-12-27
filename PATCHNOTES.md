@@ -4,6 +4,21 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.11.0 – Slike i admini grupa
+
+### Novo
+- Admin može postaviti ili ukloniti sliku grupe.
+- Onaj ko napravi grupu je admin. Admin može drugima dati admina i izbaciti članove koji nisu admini.
+- Ako zadnji admin napusti grupu, admin postaje neko od preostalih.
+
+### Napomena
+- Pokreni `update_v19.sql` **prije** postavljanja novog `app.js`.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v19.sql`
+
+---
+
 ## v1.10.1 – Brisanje razgovora
 
 ### Ispravka
