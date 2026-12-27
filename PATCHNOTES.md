@@ -4,6 +4,16 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.12.1 – Pix ocjenjuje crtež
+
+### Promjena
+- U igri “Nacrtaj za 60 sekundi” zvjezdice sada daje Pix, prema popunjenosti, bojama i detaljima. Ne prepoznaje šta je nacrtano.
+
+### Izmijenjeni fajlovi
+`app.js`
+
+---
+
 ## v1.12.0 – Obavijesti u grupi
 
 ### Novo
