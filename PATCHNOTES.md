@@ -15,6 +15,18 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.17.0 – Dijeljenje
+
+### Novo
+- Objave sada imaju dugme **Podijeli** i svoj link.
+- Uz link ide poruka “Pogledaj objavu / Flipix korisnika …!”.
+- Korisničko ime na Flipixu ima tamnu podlogu pa se vidi i na bijeloj animaciji.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`
+
+---
+
 ## v1.13.0 – VIP okviri
 
 ### Novo
