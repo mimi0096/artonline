@@ -53,3 +53,33 @@ nav button:active svg{transform:scale(.86)}
 
 /* group system messages */
 .msys{align-self:center;text-align:center;font-size:12px;opacity:.65;margin:8px auto}
+
+/* VIP profile rings: 1-5 static, 6-10 animated */
+.av.ring{position:relative;overflow:visible;isolation:isolate}
+.av.ring img{border-radius:50%}
+.av.ring::before{content:"";position:absolute;inset:-4px;border-radius:50%;padding:3px;pointer-events:none;z-index:1;background:var(--ring);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.ring1{--ring:linear-gradient(135deg,#fff3b0,#f4b400,#a66f00,#ffd95a)}
+.ring2{--ring:linear-gradient(135deg,#fff,#9aa5b1,#e8edf2,#6b7785)}
+.ring3{--ring:linear-gradient(135deg,#ff8fa3,#e0115f,#6a0026)}
+.ring4{--ring:linear-gradient(135deg,#90e0ef,#0096c7,#023e8a)}
+.ring5{--ring:linear-gradient(135deg,#b7e4c7,#40916c,#1b4332)}
+.ring6{--ring:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}
+.ring7{--ring:conic-gradient(#ffd60a,#ff7b00,#d00000,#ff7b00,#ffd60a,#d00000,#ffd60a)}
+.ring8{--ring:conic-gradient(#39ff14,#00f5ff,#ff00e6,#39ff14)}
+.ring9{--ring:conic-gradient(#240046,#7b2cbf,#fff,#3a0ca3,#4cc9f0,#240046)}
+.ring10{--ring:linear-gradient(#ff3d81,#6c3bff)}
+.ring6::before{animation:ringspin 3s linear infinite}
+.ring7::before{animation:ringspin 1.4s linear infinite}
+.ring8::before{animation:ringspin 2s linear infinite,ringglow 1s ease-in-out infinite alternate}
+.ring9::before{animation:ringspin 7s linear infinite}
+.ring10::before{animation:ringpulse 1.2s ease-in-out infinite alternate}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+@keyframes ringglow{from{filter:brightness(.8)}to{filter:brightness(1.5)}}
+@keyframes ringpulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.av.ring::before{animation:none!important}}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.rbtn{display:grid;place-items:center;height:52px;padding:0;background:none;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.rbtn.on{border-color:var(--acc)}
+.rbtn .av{width:34px;height:34px;font-size:15px}

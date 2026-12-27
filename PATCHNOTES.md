@@ -4,6 +4,19 @@ Svi unosi su iz iste sesije razvoja (21. novembar 2026). Ništa od ovoga nije jo
 
 ---
 
+## v1.13.0 – VIP okviri
+
+### Novo
+- 10 okvira za profilnu sliku (5 mirnih, 5 animiranih), samo za VIP. Biraju se u “Uredi profil”.
+
+### Napomena
+- Pokreni `update_v21.sql`.
+
+### Izmijenjeni fajlovi
+`app.js`, `style.css`, `update_v21.sql`
+
+---
+
 ## v1.12.1 – Pix ocjenjuje crtež
 
 ### Promjena
